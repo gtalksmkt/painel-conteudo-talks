@@ -1,0 +1,1283 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Painel de Criação · Grupo Talks</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1A1A1A">
+<link rel="icon" href="logo-light.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== Tema (mesmas variáveis do site e do Portal do Aluno · Brandbook 2025) ===== */
+.theme-light{--bg:#F1F1F1;--card:rgba(255,255,255,.62);--card-strong:rgba(255,255,255,.94);--card2:rgba(255,255,255,.55);--chip:rgba(255,255,255,.72);--ink:#333333;--muted:#5E5E5E;--line:rgba(51,51,51,.12);--inv:#333333;--inv-fg:#FFFFFF;--shadow:rgba(51,51,51,.14);--glass-border:rgba(255,255,255,.85);--glass-hi:#FFFFFF;--glass-shadow:rgba(51,51,51,.08);--nav:rgba(255,255,255,.7);--ok:#1E8E3E;--warn:#B26A00}
+.theme-dark{--bg:#1A1A1A;--card:rgba(54,54,54,.55);--card-strong:rgba(40,40,40,.95);--card2:rgba(255,255,255,.05);--chip:rgba(255,255,255,.08);--ink:#F1F1F1;--muted:#ABABAB;--line:rgba(241,241,241,.12);--inv:#F1F1F1;--inv-fg:#333333;--shadow:rgba(0,0,0,.55);--glass-border:rgba(255,255,255,.12);--glass-hi:rgba(255,255,255,.2);--glass-shadow:rgba(0,0,0,.35);--nav:rgba(34,34,34,.72);--ok:#92FF29;--warn:#F5EE16}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#1A1A1A;font-family:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,sans-serif}
+body.light{background:#F1F1F1}
+.theme{min-height:100vh;background:var(--bg);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus:not(:focus-visible){outline:none}
+:focus-visible{outline:3px solid rgba(245,22,39,.6);outline-offset:2px}
+h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.1}
+p{margin:0}
+img{max-width:100%}
+.lg-d,.theme-light .lg-l{display:block}.theme-light .lg-d,.theme-dark .lg-l{display:none}
+
+.glass{-webkit-backdrop-filter:blur(24px) saturate(185%);backdrop-filter:blur(24px) saturate(185%);box-shadow:inset 0 0 0 1px var(--glass-border),inset 0 1.5px 0 var(--glass-hi),0 10px 30px var(--glass-shadow)}
+.panel{border-radius:24px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.press{transition:transform .15s cubic-bezier(.2,.8,.2,1),background-color .2s,box-shadow .2s,opacity .2s}
+.press:active{transform:scale(.96)}
+.view{animation:view .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes view{from{opacity:0;transform:translateY(8px)}}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:spin .8s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;font-weight:800;font-size:14.5px;white-space:nowrap}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-red{background:#F51627;color:#FFFFFF}.btn-red:hover:not(:disabled){background:#A50216}
+.btn-ink{background:var(--inv);color:var(--inv-fg)}
+.btn-ghost{background:var(--chip);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn-ghost:hover:not(:disabled){box-shadow:inset 0 0 0 1.5px var(--muted)}
+.btn-sm{min-height:36px;padding:0 14px;font-size:13px}
+.btn-danger{color:#F51627}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:999px;border:0;background:var(--chip);box-shadow:inset 0 0 0 1px var(--line);font-weight:700;font-size:13.5px;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--inv);color:var(--inv-fg);box-shadow:none}
+.tag{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 9px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.icon-btn{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:0;background:var(--chip);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);flex:none}
+.icon-btn:disabled{opacity:.35;cursor:not-allowed}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}
+
+.fld{display:block}
+.lbl{display:block;font-size:12.5px;font-weight:800;color:var(--muted);margin:0 0 6px;letter-spacing:.02em}
+.hint{display:block;font-size:12px;color:var(--muted);margin-top:6px;line-height:1.45}
+.field{width:100%;min-height:44px;padding:0 13px;border-radius:13px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:inherit;font-size:15px;outline:none;transition:border-color .2s,box-shadow .2s}
+textarea.field{padding:11px 13px;min-height:80px;resize:vertical;line-height:1.5}
+select.field{padding-right:30px}
+.field:focus{border-color:#F51627;box-shadow:0 0 0 3px rgba(245,22,39,.18)}
+.field.big{font-size:20px;font-weight:800;min-height:52px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stack{display:grid;gap:16px}
+.sec-t{font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px;margin-top:6px}
+.switch{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14px;cursor:pointer;user-select:none}
+.switch input{appearance:none;width:42px;height:24px;border-radius:999px;background:var(--line);position:relative;margin:0;cursor:pointer;transition:background .2s;flex:none}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+.switch input:checked{background:#1E8E3E}
+.switch input:checked::after{transform:translateX(18px)}
+.seg{display:inline-flex;padding:3px;border-radius:999px;background:var(--chip);box-shadow:inset 0 0 0 1px var(--line)}
+.seg button{border:0;background:none;min-height:32px;padding:0 13px;border-radius:999px;font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:6px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--inv);color:var(--inv-fg)}
+
+/* ===== Estrutura ===== */
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:12px 20px;background:var(--nav);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid var(--line)}
+.top .brand{display:flex;align-items:center;gap:12px;flex:none}
+.top .brand b{font-size:15px;font-weight:800;letter-spacing:-.01em}
+.top .brand small{display:block;font-size:11.5px;color:var(--muted);font-weight:700}
+.tabs{display:flex;gap:4px;margin-left:12px;overflow-x:auto;scrollbar-width:none}
+.tabs a{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 14px;border-radius:999px;font-weight:700;font-size:14px;color:var(--muted);white-space:nowrap}
+.tabs a[aria-current="page"]{background:var(--inv);color:var(--inv-fg)}
+.tabs a:hover:not([aria-current="page"]){color:var(--ink);background:var(--chip)}
+.top .right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#F5EE16;color:#333333;font-size:11.5px;font-weight:800}
+.page{max-width:1600px;margin:0 auto;padding:22px 20px 60px}
+.demo{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 16px;background:#F5EE16;color:#333333;font-weight:800;font-size:13px;text-align:center}
+
+.ed{display:grid;grid-template-columns:260px minmax(360px,480px) minmax(0,1fr);gap:18px;align-items:start}
+.ed-post{grid-template-columns:minmax(380px,560px) minmax(0,1fr)}
+.sticky{position:sticky;top:84px}
+@media (max-width:1250px){.ed{grid-template-columns:240px minmax(0,1fr)}.ed>.pv-col{grid-column:1/-1}.ed-post{grid-template-columns:1fr}.sticky{position:static}}
+@media (max-width:800px){.ed{grid-template-columns:1fr}.two{grid-template-columns:1fr}.top .brand small,.top .brand b{display:none}.tabs{margin-left:0}.page{padding:16px 12px 60px}.hide-sm{display:none !important}}
+
+.list{display:grid;gap:6px;padding:8px}
+.list>button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px;border-radius:16px;border:0;background:none}
+.list>button:hover{background:var(--chip)}
+.list>button[aria-current="true"]{background:var(--inv);color:var(--inv-fg)}
+.list img,.list .noimg{width:64px;height:44px;border-radius:10px;object-fit:cover;flex:none;background:#333333}
+.chg{display:inline-block;width:8px;height:8px;border-radius:50%;background:#F5EE16;box-shadow:0 0 0 2px rgba(0,0,0,.15);flex:none}
+
+.thumb{position:relative;border-radius:16px;overflow:hidden;background:#2A2A2A;aspect-ratio:16/9}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.thumb.pick{cursor:crosshair}
+.thumb .fp{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:3px solid #FFFFFF;box-shadow:0 0 0 2px rgba(0,0,0,.45),0 4px 12px rgba(0,0,0,.4);pointer-events:none}
+.empty-img{display:grid;place-items:center;gap:6px;padding:22px;border-radius:16px;border:1.5px dashed var(--line);color:var(--muted);font-size:13.5px;font-weight:600;text-align:center}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;max-height:60vh;overflow:auto;padding:4px}
+.lib button{padding:0;border:0;border-radius:12px;overflow:hidden;aspect-ratio:4/3;background:#333333;position:relative}
+.lib button img{width:100%;height:100%;object-fit:cover;display:block}
+.lib button:hover{outline:3px solid #F51627}
+
+/* Pré-visualização (o próprio site dentro do painel) */
+.pv{padding:14px}
+.pv-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pv-box{position:relative;margin:0 auto;border-radius:18px;overflow:hidden;background:#111111;box-shadow:0 0 0 1px var(--line),0 18px 40px var(--shadow)}
+.pv-box.phone{border-radius:34px;box-shadow:0 0 0 8px #111111,0 0 0 9px rgba(255,255,255,.12),0 22px 48px var(--shadow)}
+.pv-box iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;background:#F1F1F1}
+
+/* Blog */
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.pcard{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:var(--card-strong);box-shadow:inset 0 0 0 1px var(--line);text-align:left;border:0;padding:0;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.pcard:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px var(--line),0 18px 36px var(--shadow)}
+.pcard .im{aspect-ratio:16/9;background:#333333;position:relative;overflow:hidden;flex:none}
+.pcard .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pcard .im .tag{position:absolute;top:10px;left:10px}
+.blk{position:relative;border-radius:16px;background:var(--card2);box-shadow:inset 0 0 0 1px var(--line);padding:10px 12px 12px}
+.blk-h{display:flex;align-items:center;gap:6px;margin-bottom:8px;font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.blk-h .sp{flex:1}
+.blk-h .icon-btn{width:30px;height:30px}
+.blk textarea.field{min-height:46px}
+.blk.q textarea.field:first-of-type{font-size:17px;font-weight:700;border-left:4px solid #F51627}
+.blk.h textarea.field{font-size:18px;font-weight:800}
+.addbar{display:flex;flex-wrap:wrap;gap:6px;padding:10px;border-radius:16px;border:1.5px dashed var(--line);justify-content:center}
+.ins{display:flex;justify-content:center;margin:-4px 0}
+.ins button{border:0;background:none;color:var(--muted);font-size:12px;font-weight:800;display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:999px;opacity:.6}
+.ins button:hover{opacity:1;background:var(--chip)}
+
+/* Login */
+.auth{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(80% 60% at 0% 0%,rgba(245,22,39,.28) 0%,rgba(245,22,39,0) 60%),radial-gradient(70% 60% at 100% 100%,rgba(255,103,0,.16) 0%,rgba(255,103,0,0) 60%),var(--bg)}
+.auth-card{width:min(440px,100%);padding:30px;border-radius:30px;background:var(--card)}
+.auth-card.wide{width:min(620px,100%)}
+.steps{margin:0;padding-left:20px;display:grid;gap:8px;font-size:14px;line-height:1.5;color:var(--muted)}
+.steps b{color:var(--ink)}
+.err{padding:12px 14px;border-radius:14px;background:rgba(245,22,39,.12);color:#F51627;font-weight:700;font-size:14px;line-height:1.45}
+.ok{padding:12px 14px;border-radius:14px;background:rgba(30,142,62,.12);color:var(--ok);font-weight:700;font-size:14px;line-height:1.45}
+
+/* Janelas */
+.modal-bg{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:20px;animation:fade .2s both}
+@keyframes fade{from{opacity:0}}
+.modal{width:min(620px,100%);max-height:90vh;overflow:auto;padding:24px;border-radius:26px;background:var(--card-strong);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.45);animation:pop .25s cubic-bezier(.2,.9,.25,1.1) both}
+.modal.wide{width:min(980px,100%)}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:90;max-width:calc(100vw - 32px);padding:14px 20px;border-radius:18px;background:#333333;color:#FFFFFF;font-weight:700;font-size:14.5px;box-shadow:0 18px 40px rgba(0,0,0,.35);animation:toast .35s cubic-bezier(.2,.9,.25,1.2) both}
+@keyframes toast{from{opacity:0;transform:translate(-50%,20px)}}
+.menu{position:absolute;right:0;top:calc(100% + 8px);min-width:230px;padding:8px;border-radius:18px;background:var(--card-strong);box-shadow:inset 0 0 0 1px var(--line),0 20px 40px var(--shadow);z-index:40}
+.menu button,.menu a{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:12px;border:0;background:none;font-weight:700;font-size:14px;text-align:left}
+.menu button:hover,.menu a:hover{background:var(--chip)}
+.chlist{display:grid;gap:6px;margin:14px 0;padding:0;list-style:none}
+.chlist li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--card2);box-shadow:inset 0 0 0 1px var(--line);font-size:14px;font-weight:600}
+table.users{width:100%;border-collapse:collapse;font-size:14px}
+table.users th{text-align:left;font-size:12px;color:var(--muted);font-weight:800;padding:8px 10px;border-bottom:1px solid var(--line)}
+table.users td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:15px;letter-spacing:.04em}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="config.js"></script>
+<script type="module">
+import { html, render, useState, useEffect, useRef, useMemo } from 'https://unpkg.com/htm@3.1.1/preact/standalone.module.js';
+
+const C = window.PAINEL;
+const DEMO = new URLSearchParams(location.search).has('demo');
+const DKEY = 'painel-rascunho-v1:' + C.repo;           // rascunho (alterações ainda não publicadas)
+const SKEY = 'painel-sessao-v1:' + C.repo;             // sessão
+
+/* ===================================================================
+   Utilidades
+   =================================================================== */
+const clone = (x) => JSON.parse(JSON.stringify(x));
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const uid = (p) => p + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+const slugify = (s = '') => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 70);
+const nowLocal = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 16); };
+const lsGet = (k, d = null) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch (e) { return d; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
+const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const fmtDT = (s) => { if (!s) return ''; const d = new Date(s); return `${d.getDate()} ${MES[d.getMonth()]} ${d.getFullYear()} · ${String(d.getHours()).padStart(2, '0')}h${String(d.getMinutes()).padStart(2, '0')}`; };
+const ago = (s) => { const m = Math.round((Date.now() - new Date(s)) / 60000); if (m < 1) return 'agora'; if (m < 60) return `há ${m} min`; const h = Math.round(m / 60); if (h < 24) return `há ${h} h`; const d = Math.round(h / 24); return d < 30 ? `há ${d} dia${d > 1 ? 's' : ''}` : fmtDT(s); };
+const toB64 = (str) => bytesB64(new TextEncoder().encode(str));
+const fromB64 = (b) => new TextDecoder().decode(b64Bytes(b));
+const bytesB64 = (bytes) => { let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s); };
+const b64Bytes = (b) => Uint8Array.from(atob(b.replace(/\s/g, '')), (c) => c.charCodeAt(0));
+const loadScript = (src) => new Promise((ok, fail) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = fail; document.head.appendChild(s); });
+const SITE = () => window.SITE || { courses: [], brands: [] };
+const GRUPO = { id: 'grupo', name: 'Grupo Talks', color: '#F51627' };
+const brandOf = (id) => SITE().brands.find((b) => b.id === id) || GRUPO;
+const brandOpts = () => [['grupo', 'Grupo Talks'], ...SITE().brands.map((b) => [b.id, b.name])];
+const TONES = [['red', 'Vermelho (Emergency)'], ['dark', 'Grafite'], ['blue', 'Azul (Ped)'], ['cyan', 'Ciano'], ['green', 'Verde (Intensive)'], ['lime', 'Amarelo-limão (Clinic)'], ['gold', 'Dourado (Premium)'], ['purple', 'Roxo (POCUS)'], ['wine', 'Vinho (Choque)']];
+const BRAND_TONE = { emergency: 'red', intensive: 'green', ped: 'blue', clinic: 'lime', grupo: 'dark' };
+
+/* ===================================================================
+   Ícones
+   =================================================================== */
+const P = {
+  sun: html`<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>`,
+  moon: html`<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>`,
+  x: html`<path d="M6 6l12 12M18 6 6 18"/>`,
+  arrow: html`<path d="M5 12h14M13 6l6 6-6 6"/>`,
+  left: html`<path d="M15 6l-6 6 6 6"/>`,
+  up: html`<path d="M6 15l6-6 6 6"/>`,
+  down: html`<path d="M6 9l6 6 6-6"/>`,
+  plus: html`<path d="M12 5v14M5 12h14"/>`,
+  trash: html`<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>`,
+  eye: html`<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>`,
+  eyeoff: html`<path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.6 9.6 0 0 0 5.4-1.6"/>`,
+  upload: html`<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>`,
+  grid: html`<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>`,
+  user: html`<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>`,
+  users: html`<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/>`,
+  desk: html`<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>`,
+  phone: html`<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>`,
+  undo: html`<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>`,
+  copy: html`<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>`,
+  lock: html`<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>`,
+  out: html`<path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l5-5-5-5M15 12H3"/>`,
+  clock: html`<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>`,
+  image: html`<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>`,
+  banner: html`<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 10h7M6 14h4"/>`,
+  blog: html`<path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 1h13v-3"/><path d="M9 8h6M9 11h4"/>`,
+  text: html`<path d="M4 6h16M4 11h16M4 16h10"/>`,
+  heading: html`<path d="M6 4v16M18 4v16M6 12h12"/>`,
+  quote: html`<path d="M7 7h4v4c0 3-1.5 5-4 6M15 7h4v4c0 3-1.5 5-4 6"/>`,
+  bold: html`<path d="M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a3.5 3.5 0 0 1 0 7H7z"/>`,
+  link: html`<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>`,
+  ext: html`<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>`,
+  check: html`<path d="m5 12 4.5 4.5L19 7"/>`,
+  alert: html`<path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17h.01"/>`,
+  cloud: html`<path d="M7 18a5 5 0 0 1-.6-10A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/><path d="m9.5 13.5 2.5-2.5 2.5 2.5M12 11v6"/>`,
+  dup: html`<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V5a1 1 0 0 1 1-1h11"/>`,
+  key: html`<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/>`,
+  search: html`<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>`,
+  edit: html`<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/>`,
+  star: html`<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>`
+};
+const I = (n, s = 18, sw = 2) => html`<svg aria-hidden="true" width=${s} height=${s} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=${sw} stroke-linecap="round" stroke-linejoin="round">${P[n]}</svg>`;
+
+/* ===================================================================
+   Estado global
+   =================================================================== */
+const st = {
+  phase: 'loading', user: null, acessos: null, error: '',
+  base: null, sha: null, draft: null, toast: null, modal: null,
+  v: 0, subs: new Set(),
+  set(p) { Object.assign(this, p); this.v++; this.subs.forEach((f) => f()); }
+};
+/* Assina o estado; se algo mudou entre a renderização e a assinatura, renderiza de novo */
+const useSt = () => { const [, f] = useState(0); const seen = st.v; useEffect(() => { const s = () => f((n) => n + 1); st.subs.add(s); if (st.v !== seen) s(); return () => st.subs.delete(s); }, []); return st; };
+let toastT;
+const toast = (m) => { st.set({ toast: m }); clearTimeout(toastT); toastT = setTimeout(() => st.set({ toast: null }), 4200); };
+const persist = () => { if (!lsSet(DKEY, { base: st.base, sha: st.sha, draft: st.draft, at: Date.now() })) toast('Não consegui guardar o rascunho neste navegador. Publique para não perder.'); };
+const setDraft = (fn) => { const d = clone(st.draft); fn(d); st.set({ draft: d }); persist(); };
+
+/* ===================================================================
+   GitHub (o site oficial é um repositório; publicar = um commit)
+   =================================================================== */
+let TOKEN = null;
+const API = 'https://api.github.com';
+async function gh(path, opt = {}) {
+  const headers = { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+  if (TOKEN) headers.Authorization = 'Bearer ' + TOKEN;
+  if (opt.body) headers['Content-Type'] = 'application/json';
+  const r = await fetch(API + path, { ...opt, headers, cache: 'no-store' });
+  if (!r.ok) {
+    let msg = ''; try { msg = (await r.json()).message || ''; } catch (e) {}
+    const human = r.status === 401 ? 'A chave de acesso ao GitHub expirou ou foi revogada. Peça para o administrador gerar uma nova.'
+      : r.status === 403 && /rate limit/i.test(msg) ? 'O GitHub limitou as consultas por alguns minutos. Tente de novo daqui a pouco.'
+      : r.status === 403 ? 'A chave de acesso não tem permissão para gravar no site.'
+      : r.status === 409 || r.status === 422 ? 'O site mudou enquanto você publicava. Tente publicar de novo.'
+      : `Erro do GitHub (${r.status}). ${msg}`;
+    throw Object.assign(new Error(human), { status: r.status, raw: msg });
+  }
+  return r.status === 204 ? null : r.json();
+}
+const cPath = (p) => `/repos/${C.repo}/contents/${p.split('/').map(encodeURIComponent).join('/')}`;
+async function readFile(path) {
+  if (DEMO) {
+    if (path === C.files.acessos) return null;
+    const r = await fetch(C.site + path + '?v=' + Date.now(), { cache: 'no-store' });
+    return r.ok ? { text: await r.text(), sha: 'demo' } : null;
+  }
+  try {
+    const f = await gh(cPath(path) + '?ref=' + C.branch);
+    return { text: fromB64(f.content), sha: f.sha };
+  } catch (e) { if (e.status === 404) return null; throw e; }
+}
+async function putFile(path, b64, message, sha) {
+  if (DEMO) return { content: { sha: 'demo' } };
+  return gh(cPath(path), { method: 'PUT', body: JSON.stringify({ message, content: b64, branch: C.branch, ...(sha ? { sha } : {}) }) });
+}
+/* Vários arquivos num commit só (banners + blog juntos) */
+async function commitFiles(files, message) {
+  if (DEMO) { await new Promise((r) => setTimeout(r, 700)); return; }
+  for (let tent = 0; tent < 2; tent++) {
+    const ref = await gh(`/repos/${C.repo}/git/ref/heads/${C.branch}`);
+    const head = await gh(`/repos/${C.repo}/git/commits/${ref.object.sha}`);
+    const tree = await gh(`/repos/${C.repo}/git/trees`, { method: 'POST', body: JSON.stringify({ base_tree: head.tree.sha, tree: files.map((f) => ({ path: f.path, mode: '100644', type: 'blob', content: f.content })) }) });
+    const commit = await gh(`/repos/${C.repo}/git/commits`, { method: 'POST', body: JSON.stringify({ message, tree: tree.sha, parents: [ref.object.sha] }) });
+    try { await gh(`/repos/${C.repo}/git/refs/heads/${C.branch}`, { method: 'PATCH', body: JSON.stringify({ sha: commit.sha }) }); return commit; }
+    catch (e) { if (tent === 1 || e.status !== 422) throw e; }
+  }
+}
+
+/* ===================================================================
+   Acessos: a chave do GitHub fica criptografada com a senha de cada
+   pessoa (PBKDF2 + AES-GCM). Sem a senha certa, não há como gravar.
+   =================================================================== */
+const enc = new TextEncoder();
+async function deriveKey(pass, salt) {
+  const base = await crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 310000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+async function seal(token, pass) {
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await deriveKey(pass, salt), enc.encode(token));
+  return { salt: bytesB64(salt), iv: bytesB64(iv), data: bytesB64(new Uint8Array(ct)) };
+}
+async function unseal(u, pass) {
+  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64Bytes(u.iv) }, await deriveKey(pass, b64Bytes(u.salt)), b64Bytes(u.data));
+  return new TextDecoder().decode(pt);
+}
+const tempPass = () => { const a = 'abcdefghjkmnpqrstuvwxyz23456789'; const r = crypto.getRandomValues(new Uint8Array(8)); return 'Talks-' + Array.from(r, (x) => a[x % a.length]).join(''); };
+const pub = (u) => ({ email: u.email, name: u.name, role: u.role, mustChange: !!u.mustChange });
+async function loadAcessos() { const f = await readFile(C.files.acessos); return f ? { users: JSON.parse(f.text).users || [], sha: f.sha } : null; }
+async function saveAcessos(users, message) {
+  const fresh = await readFile(C.files.acessos);
+  const r = await putFile(C.files.acessos, toB64(JSON.stringify({ aviso: 'Cadastros do Painel de Criação. A chave de cada pessoa está criptografada com a senha dela.', users }, null, 2) + '\n'), message, fresh?.sha);
+  st.set({ acessos: { users, sha: r.content.sha } });
+}
+async function checkToken(token) {
+  const old = TOKEN; TOKEN = token;
+  try {
+    const r = await gh(`/repos/${C.repo}`);
+    if (r.permissions && r.permissions.push === false) throw new Error('Esta chave não tem permissão de escrita no repositório do site.');
+    return true;
+  } catch (e) { TOKEN = old; throw e; }
+}
+const saveSession = (s, keep) => { const v = JSON.stringify(s); (keep ? localStorage : sessionStorage).setItem(SKEY, v); };
+const readSession = () => { try { return JSON.parse(sessionStorage.getItem(SKEY) || localStorage.getItem(SKEY)); } catch (e) { return null; } };
+const clearSession = () => { sessionStorage.removeItem(SKEY); localStorage.removeItem(SKEY); };
+const logout = () => { clearSession(); TOKEN = null; location.hash = ''; location.reload(); };
+
+/* ===================================================================
+   Conteúdo: carregar, juntar alterações, publicar
+   =================================================================== */
+const parseData = (fb, fp) => {
+  const b = fb ? JSON.parse(fb.text) : {}, p = fp ? JSON.parse(fp.text) : {};
+  return normalize({ banners: b.banners || [], categories: p.categories || [], posts: p.posts || [] });
+};
+const normalize = (d) => ({
+  banners: d.banners.map((x) => ({ ...x, id: x.id || uid('b') })),
+  categories: d.categories,
+  posts: d.posts.map((x) => ({ ...x, id: x.id || x.slug || uid('m'), body: x.body || [], date: x.date && x.date.length === 10 ? x.date + 'T09:00' : x.date }))
+});
+function mergeList(base, mine, theirs, key) {
+  const B = new Map(base.map((x) => [key(x), x])), M = new Map(mine.map((x) => [key(x), x])), T = new Map(theirs.map((x) => [key(x), x]));
+  const out = [];
+  mine.forEach((x) => { const k = key(x), o = B.get(k); if (!o || !same(o, x)) out.push(x); else if (T.has(k)) out.push(T.get(k)); });
+  theirs.forEach((x) => { const k = key(x); if (!M.has(k) && !B.has(k)) out.push(x); });
+  return out;
+}
+const mergeAll = (base, mine, theirs) => ({
+  banners: mergeList(base.banners, mine.banners, theirs.banners, (x) => x.id),
+  posts: mergeList(base.posts, mine.posts, theirs.posts, (x) => x.id),
+  categories: mergeList(base.categories, mine.categories, theirs.categories, (x) => x)
+});
+async function loadData() {
+  const [fb, fp] = await Promise.all([readFile(C.files.banners), readFile(C.files.blog)]);
+  const remote = parseData(fb, fp), sha = { banners: fb?.sha || null, blog: fp?.sha || null };
+  let draft = clone(remote);
+  const saved = lsGet(DKEY);
+  if (saved?.draft && saved?.base) {
+    if (same(saved.sha, sha)) draft = saved.draft;
+    else {
+      draft = mergeAll(saved.base, saved.draft, remote);
+      if (!same(draft, remote)) setTimeout(() => toast('O site foi atualizado por outra pessoa. Suas alterações não publicadas foram mantidas.'), 400);
+    }
+  }
+  st.set({ base: remote, sha, draft });
+  persist();
+}
+function changes(base, draft) {
+  const out = [];
+  const diff = (b, d, kind, name) => {
+    const B = new Map(b.map((x) => [x.id, x])), D = new Map(d.map((x) => [x.id, x]));
+    d.forEach((x) => { const o = B.get(x.id); if (!o) out.push({ kind, t: 'novo', id: x.id, label: name(x) }); else if (!same(o, x)) out.push({ kind, t: 'editado', id: x.id, label: name(x) }); });
+    b.forEach((x) => { if (!D.has(x.id)) out.push({ kind, t: 'apagado', id: x.id, label: name(x) }); });
+    return [B, D];
+  };
+  const [B, D] = diff(base.banners, draft.banners, 'banner', (x) => x.title || 'Banner sem título');
+  const ord = (arr, other) => arr.map((x) => x.id).filter((k) => other.has(k)).join();
+  if (ord(base.banners, D) !== ord(draft.banners, B)) out.push({ kind: 'banner', t: 'ordem', label: 'Ordem dos banners' });
+  diff(base.posts, draft.posts, 'post', (x) => x.title || 'Matéria sem título');
+  if (!same(base.categories, draft.categories)) out.push({ kind: 'cat', t: 'editado', label: 'Categorias do blog' });
+  return out;
+}
+const isChanged = (kind, id) => {
+  const list = kind === 'banner' ? 'banners' : 'posts';
+  const a = st.base[list].find((x) => x.id === id), b = st.draft[list].find((x) => x.id === id);
+  return !same(a, b);
+};
+const T_LABEL = { novo: 'novo', editado: 'editado', apagado: 'apagado', ordem: 'alterada' };
+const K_LABEL = { banner: 'Banner', post: 'Matéria', cat: '' };
+const summarize = (ch) => ch.map((c) => c.t === 'ordem' || c.kind === 'cat' ? c.label + ' ' + (c.t === 'ordem' ? 'alterada' : 'alteradas') : `${K_LABEL[c.kind]} "${c.label}" ${c.kind === 'post' ? T_LABEL[c.t].replace(/o$/, 'a') : T_LABEL[c.t]}`).join('; ');
+function problems(d) {
+  const out = [];
+  d.banners.forEach((b, i) => {
+    if (!b.title?.trim()) out.push(`Banner ${i + 1}: falta o título.`);
+    if (!b.image) out.push(`Banner "${b.title || i + 1}": falta a foto para computador.`);
+    if (b.cta && !b.link) out.push(`Banner "${b.title}": o botão "${b.cta}" está sem destino.`);
+  });
+  const slugs = new Map();
+  d.posts.forEach((p) => {
+    const n = p.title || 'sem título';
+    if (!p.title?.trim()) out.push('Há uma matéria sem título.');
+    if (!p.slug) out.push(`Matéria "${n}": falta o endereço (slug).`);
+    else if (slugs.has(p.slug)) out.push(`Duas matérias com o mesmo endereço: "${p.slug}".`);
+    slugs.set(p.slug, 1);
+    if (p.status !== 'rascunho') {
+      if (!p.image) out.push(`Matéria "${n}": falta a imagem de capa.`);
+      if (!p.body.some((b) => b[0] !== 'img' && String(b[1] || '').trim())) out.push(`Matéria "${n}": o texto está vazio.`);
+      if (!p.date) out.push(`Matéria "${n}": falta a data de publicação.`);
+    }
+  });
+  return [...new Set(out)];
+}
+async function publish() {
+  let base = st.base, draft = st.draft, sha = st.sha, merged = false;
+  if (!DEMO) {
+    const [fb, fp] = await Promise.all([readFile(C.files.banners), readFile(C.files.blog)]);
+    const nowSha = { banners: fb?.sha || null, blog: fp?.sha || null };
+    if (!same(nowSha, sha)) { const remote = parseData(fb, fp); draft = mergeAll(base, draft, remote); base = remote; sha = nowSha; merged = true; }
+  }
+  const ch = changes(base, draft);
+  const files = [];
+  if (!same(base.banners, draft.banners) || !sha.banners) files.push({ path: C.files.banners, content: JSON.stringify({ banners: draft.banners }, null, 2) + '\n' });
+  if (!same(base.posts, draft.posts) || !same(base.categories, draft.categories) || !sha.blog) files.push({ path: C.files.blog, content: JSON.stringify({ categories: draft.categories, posts: draft.posts }, null, 2) + '\n' });
+  if (files.length) {
+    let msg = `Painel (${st.user.name}): ${summarize(ch) || 'conteúdo atualizado'}`;
+    if (msg.length > 300) msg = msg.slice(0, 297) + '…';
+    await commitFiles(files, msg);
+  }
+  let newSha = sha;
+  if (!DEMO && files.length) { const [fb, fp] = await Promise.all([readFile(C.files.banners), readFile(C.files.blog)]); newSha = { banners: fb?.sha || null, blog: fp?.sha || null }; }
+  st.set({ base: clone(draft), draft, sha: newSha });
+  persist();
+  return { merged, n: ch.length };
+}
+
+/* ===================================================================
+   Imagens: comprime no navegador e grava no repositório do site
+   =================================================================== */
+const pending = {};                      // caminho -> imagem local (até o site publicar o arquivo)
+const rawUrl = (p) => `https://raw.githubusercontent.com/${C.repo}/${C.branch}/${p}`;
+const src = (p) => !p ? '' : /^(https?:|data:|blob:)/.test(p) ? p : pending[p] || (!DEMO && p.startsWith(C.uploads) ? rawUrl(p) : C.site + p);
+const resolveDeep = (x) => typeof x === 'string' ? (pending[x] || (!DEMO && x.startsWith(C.uploads)) ? src(x) : x)
+  : Array.isArray(x) ? x.map(resolveDeep) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, resolveDeep(v)])) : x;
+let LIB = null;
+async function library() {
+  if (LIB) return LIB;
+  const fromData = () => [...new Set([...st.draft.banners.flatMap((b) => [b.image, b.imageMobile]), ...st.draft.posts.flatMap((p) => [p.image, ...p.body.filter((b) => b[0] === 'img').map((b) => b[1])])].filter(Boolean))];
+  if (DEMO) { LIB = [...Object.keys(pending), ...fromData()]; return LIB; }
+  try {
+    const t = await gh(`/repos/${C.repo}/git/trees/${C.branch}?recursive=1`);
+    const imgs = t.tree.filter((x) => x.type === 'blob' && x.path.startsWith('img/') && /\.(jpe?g|png|webp|gif|svg)$/i.test(x.path)).map((x) => x.path);
+    LIB = [...imgs.filter((p) => p.startsWith(C.uploads)).reverse(), ...imgs.filter((p) => !p.startsWith(C.uploads))];
+  } catch (e) { LIB = fromData(); }
+  return LIB;
+}
+async function uploadImage(file, maxW = 2000) {
+  if (!/^image\//.test(file.type)) throw new Error('Escolha um arquivo de imagem (JPG, PNG ou WEBP).');
+  let blob = file, ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+  if (!/svg|gif/.test(file.type)) {
+    const bmp = await createImageBitmap(file);
+    const s = Math.min(1, maxW / bmp.width);
+    const cv = document.createElement('canvas'); cv.width = Math.round(bmp.width * s); cv.height = Math.round(bmp.height * s);
+    cv.getContext('2d').drawImage(bmp, 0, 0, cv.width, cv.height);
+    blob = await new Promise((r) => cv.toBlob(r, 'image/webp', 0.84)); ext = 'webp';
+    if (!blob || blob.type !== 'image/webp') { blob = await new Promise((r) => cv.toBlob(r, file.type === 'image/png' ? 'image/png' : 'image/jpeg', 0.86)); ext = file.type === 'image/png' ? 'png' : 'jpg'; }
+  }
+  const d = new Date();
+  const path = `${C.uploads}${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}/${slugify(file.name.replace(/\.[^.]+$/, '')).slice(0, 40) || 'imagem'}-${Math.random().toString(36).slice(2, 6)}.${ext}`;
+  const dataUrl = await new Promise((r) => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(blob); });
+  await putFile(path, dataUrl.split(',')[1], `Painel (${st.user.name}): nova imagem ${path.split('/').pop()}`);
+  pending[path] = dataUrl;
+  if (LIB) LIB.unshift(path);
+  return path;
+}
+
+/* ===================================================================
+   Componentes de formulário
+   =================================================================== */
+const Field = ({ label, hint, children }) => html`<label class="fld"><span class="lbl">${label}</span>${children}${hint && html`<span class="hint">${hint}</span>`}</label>`;
+const Txt = ({ value, set, ph, area, rows, big, max }) => area
+  ? html`<textarea class="field" rows=${rows || 3} value=${value || ''} placeholder=${ph || ''} maxlength=${max} onInput=${(e) => set(e.target.value)}></textarea>`
+  : html`<input class=${'field' + (big ? ' big' : '')} value=${value || ''} placeholder=${ph || ''} maxlength=${max} onInput=${(e) => set(e.target.value)} />`;
+const Sel = ({ value, set, options }) => html`<select class="field" value=${value} onChange=${(e) => set(e.target.value)}>${options.map((o) => o.group
+  ? html`<optgroup label=${o.group}>${o.items.map(([v, l]) => html`<option value=${v}>${l}</option>`)}</optgroup>`
+  : html`<option value=${o[0]}>${o[1]}</option>`)}</select>`;
+const Switch = ({ on, set, label }) => html`<label class="switch"><input type="checkbox" checked=${!!on} onChange=${(e) => set(e.target.checked)} />${label}</label>`;
+
+/* Destino de um botão: curso, página do site, matéria, WhatsApp ou link externo */
+const PAGES = [['#/cursos', 'Todos os cursos'], ['#/promocoes', 'Condições especiais'], ['#/lives', 'Lives abertas'], ['#/blog', 'Blog'], ['#/quiz', 'Quiz "Qual curso é a sua cara?"'], ['#/sobre', 'Quem somos'], ['#/', 'Página inicial']];
+const LinkPicker = ({ value, set }) => {
+  const groups = [
+    { group: 'Cursos', items: SITE().courses.map((c) => ['#/curso/' + c.id, c.name]) },
+    { group: 'Marcas', items: SITE().brands.map((b) => ['#/marca/' + b.id, 'Página da ' + b.name]) },
+    { group: 'Páginas do site', items: PAGES },
+    { group: 'Matérias do blog', items: st.draft.posts.filter((p) => p.slug).map((p) => ['#/post/' + p.slug, p.title || p.slug]) },
+    { group: 'Outros', items: [['whatsapp', 'WhatsApp da central de atendimento'], ['__url', 'Outro endereço da internet…']] }
+  ];
+  const all = groups.flatMap((g) => g.items.map((i) => i[0]));
+  const [custom, setCustom] = useState(value && !all.includes(value));
+  const selVal = !value ? '' : custom || !all.includes(value) ? '__url' : value;
+  return html`<div style=${{ display: 'grid', gap: '8px' }}>
+    <${Sel} value=${selVal} set=${(v) => { if (v === '__url') { setCustom(true); set(value && !all.includes(value) ? value : 'https://'); } else { setCustom(false); set(v); } }} options=${[['', 'Escolha o destino…'], ...groups]} />
+    ${selVal === '__url' && html`<input class="field" value=${value} placeholder="https://..." onInput=${(e) => set(e.target.value.trim())} />`}
+  </div>`;
+};
+
+/* Foto: enviar do computador, escolher da biblioteca, marcar ponto de foco */
+const ImageField = ({ label, value, set, focus, setFocus, optional, hint, maxW, ratio = '16/9' }) => {
+  const file = useRef(null);
+  const [busy, setBusy] = useState(false);
+  const up = async (e) => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    setBusy(true);
+    try { set(await uploadImage(f, maxW)); toast('Foto enviada.'); } catch (err) { toast(err.message); }
+    setBusy(false);
+  };
+  const pick = (e) => { if (!setFocus) return; const r = e.currentTarget.getBoundingClientRect(); setFocus(`${Math.round(((e.clientX - r.left) / r.width) * 100)}% ${Math.round(((e.clientY - r.top) / r.height) * 100)}%`); };
+  const [fx, fy] = (focus || '50% 50%').split(' ');
+  return html`<div class="fld">
+    <span class="lbl">${label}</span>
+    ${value ? html`<div class=${'thumb' + (setFocus ? ' pick' : '')} style=${{ aspectRatio: ratio }} onClick=${pick} title=${setFocus ? 'Clique para marcar o ponto que nunca pode ser cortado' : ''}>
+        <img src=${src(value)} alt="" style=${{ objectPosition: focus || '50% 50%' }} />
+        ${setFocus && html`<span class="fp" style=${{ left: fx, top: fy }}></span>`}
+      </div>`
+      : html`<div class="empty-img">${I('image', 26)}${optional ? 'Opcional' : 'Nenhuma foto escolhida'}</div>`}
+    ${hint && html`<span class="hint">${hint}</span>`}
+    <div style=${{ display: 'flex', gap: '6px', marginTop: '8px', flexWrap: 'wrap' }}>
+      <button class="btn btn-sm btn-ghost press" disabled=${busy} onClick=${() => file.current.click()}>${busy ? html`<span class="spin"></span> Enviando…` : html`${I('upload', 16)} Enviar foto`}</button>
+      <button class="btn btn-sm btn-ghost press" onClick=${() => st.set({ modal: { type: 'lib', onPick: set } })}>${I('grid', 16)} Biblioteca</button>
+      ${value && optional && html`<button class="btn btn-sm btn-ghost press" onClick=${() => set('')}>${I('trash', 16)} Remover</button>`}
+      <input type="file" accept="image/*" ref=${file} hidden onChange=${up} />
+    </div>
+  </div>`;
+};
+
+const LibModal = ({ onPick }) => {
+  const [list, setList] = useState(LIB);
+  const [q, setQ] = useState('');
+  useEffect(() => { library().then(setList); }, []);
+  const shown = (list || []).filter((p) => !q || p.toLowerCase().includes(q.toLowerCase()));
+  return html`<div class="modal wide">
+    <div style=${{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px' }}>
+      <h2 style=${{ fontSize: '22px', fontWeight: 800, flex: 1 }}>Biblioteca de imagens</h2>
+      <button class="icon-btn" aria-label="Fechar" onClick=${() => st.set({ modal: null })}>${I('x')}</button>
+    </div>
+    <input class="field" placeholder="Buscar pelo nome do arquivo" value=${q} onInput=${(e) => setQ(e.target.value)} style=${{ marginBottom: '12px' }} />
+    ${!list ? html`<p style=${{ padding: '30px', textAlign: 'center' }}><span class="spin"></span></p>` : html`<div class="lib">
+      ${shown.map((p) => html`<button title=${p} onClick=${() => { onPick(p); st.set({ modal: null }); }}><img src=${src(p)} alt=${p} loading="lazy" /></button>`)}
+    </div>`}
+    <p class="hint">As fotos enviadas pelo painel aparecem primeiro. Use sempre fotos sem texto escrito: o texto do banner é digitado no painel.</p>
+  </div>`;
+};
+
+/* ===================================================================
+   Pré-visualização: o próprio site oficial, carregado com o rascunho
+   =================================================================== */
+const Preview = ({ payload, hash, title, extra }) => {
+  const [dev, setDev] = useState(lsGet('painel-dev', 'desk'));
+  const box = useRef(null), fr = useRef(null);
+  const [w, setW] = useState(700);
+  const first = useMemo(() => C.site + 'index.html?preview=1' + (hash || '#/'), []);
+  useEffect(() => { const ro = new ResizeObserver(([e]) => setW(e.contentRect.width)); ro.observe(box.current); return () => ro.disconnect(); }, []);
+  const send = () => fr.current?.contentWindow?.postMessage({ type: 'gt-preview', ...resolveDeep(payload), hash }, '*');
+  useEffect(() => { const f = (e) => { if (e.source === fr.current?.contentWindow && e.data?.type === 'gt-preview-ready') send(); }; addEventListener('message', f); return () => removeEventListener('message', f); });
+  const key = JSON.stringify(payload) + hash;
+  useEffect(() => { const t = setTimeout(send, 150); return () => clearTimeout(t); }, [key]);
+  const W = dev === 'desk' ? 1280 : 390, H = dev === 'desk' ? 820 : 800;
+  const sc = Math.min(1, (w - (dev === 'desk' ? 0 : 20)) / W, dev === 'desk' ? 1 : .82);
+  const chDev = (d) => { setDev(d); lsSet('painel-dev', d); };
+  return html`<div class="panel pv">
+    <div class="pv-bar">
+      <b style=${{ fontSize: '14px' }}>${title || 'Pré-visualização'}</b>
+      ${extra}
+      <span style=${{ flex: 1 }}></span>
+      <div class="seg">
+        <button aria-pressed=${dev === 'desk'} onClick=${() => chDev('desk')}>${I('desk', 15)} Computador</button>
+        <button aria-pressed=${dev === 'phone'} onClick=${() => chDev('phone')}>${I('phone', 15)} Celular</button>
+      </div>
+    </div>
+    <div ref=${box}>
+      <div class=${'pv-box' + (dev === 'phone' ? ' phone' : '')} style=${{ width: W * sc + 'px', height: H * sc + 'px', marginTop: dev === 'phone' ? '10px' : 0, marginBottom: dev === 'phone' ? '10px' : 0 }}>
+        <iframe ref=${fr} src=${first} title="Pré-visualização do site" style=${{ width: W + 'px', height: H + 'px', transform: `scale(${sc})` }}></iframe>
+      </div>
+    </div>
+    <p class="hint" style=${{ textAlign: 'center' }}>É o site oficial de verdade, com as suas alterações. Ninguém mais vê até você publicar.</p>
+  </div>`;
+};
+
+/* ===================================================================
+   BANNERS
+   =================================================================== */
+const newBanner = () => ({ id: uid('b'), active: true, brand: 'emergency', tone: 'red', eyebrow: '', title: '', subtitle: '', cta: 'Saiba mais', link: '', cta2: '', link2: '', image: '', imageMobile: '', focus: '50% 50%', side: 'left', shade: 65 });
+const Banners = () => {
+  const s = useSt();
+  const list = s.draft.banners;
+  const [sel, setSel] = useState(list[0]?.id);
+  const [scope, setScope] = useState('one');
+  const [more, setMore] = useState(false);
+  const b = list.find((x) => x.id === sel) || list[0];
+  useEffect(() => { if (!b && list[0]) setSel(list[0].id); }, [list.length]);
+  const upd = (patch) => setDraft((d) => { const x = d.banners.find((y) => y.id === b.id); Object.assign(x, patch); });
+  const f = (k) => ({ value: b[k], set: (v) => upd({ [k]: v }) });
+  const move = (dir) => setDraft((d) => { const i = d.banners.findIndex((y) => y.id === b.id), j = i + dir; if (j < 0 || j >= d.banners.length) return; [d.banners[i], d.banners[j]] = [d.banners[j], d.banners[i]]; });
+  const add = () => { const n = newBanner(); setDraft((d) => { d.banners.push(n); }); setSel(n.id); };
+  const dup = () => { const n = { ...clone(b), id: uid('b'), title: b.title + ' (cópia)', active: false }; setDraft((d) => { d.banners.splice(d.banners.findIndex((y) => y.id === b.id) + 1, 0, n); }); setSel(n.id); };
+  const del = () => { if (!confirm(`Apagar o banner "${b.title || 'sem título'}"? Ele só sai do site quando você publicar.`)) return; setDraft((d) => { d.banners = d.banners.filter((y) => y.id !== b.id); }); };
+  const revert = () => { const o = s.base.banners.find((y) => y.id === b.id); if (!o) return; setDraft((d) => { const i = d.banners.findIndex((y) => y.id === b.id); d.banners[i] = clone(o); }); };
+  const idx = b ? list.indexOf(b) : -1;
+  const payload = { banners: scope === 'one' && b ? [{ ...b, active: true }] : list };
+  return html`<div class="view">
+    <div style=${{ display: 'flex', alignItems: 'flex-end', gap: '14px', flexWrap: 'wrap', marginBottom: '18px' }}>
+      <div style=${{ flex: 1, minWidth: '260px' }}>
+        <h1 style=${{ fontSize: 'clamp(26px,3vw,36px)', fontWeight: 800 }}>Banners da página inicial</h1>
+        <p style=${{ color: 'var(--muted)', marginTop: '6px', lineHeight: 1.5 }}>Os destaques grandes do topo do site. A foto entra sem texto; título, frase e botão são digitados aqui e se ajustam sozinhos ao celular.</p>
+      </div>
+      <button class="btn btn-red press" onClick=${add}>${I('plus')} Novo banner</button>
+    </div>
+    ${!b ? html`<div class="panel" style=${{ padding: '40px', textAlign: 'center' }}><p style=${{ marginBottom: '14px' }}>Nenhum banner. O site fica sem destaque no topo.</p><button class="btn btn-red press" onClick=${add}>${I('plus')} Criar o primeiro banner</button></div>` : html`<div class="ed">
+      <div class="panel">
+        <div class="list">
+          ${list.map((x, k) => html`<button aria-current=${x.id === b.id} onClick=${() => setSel(x.id)}>
+            ${x.image ? html`<img src=${src(x.image)} alt="" style=${{ opacity: x.active ? 1 : .35 }} />` : html`<span class="noimg"></span>`}
+            <span style=${{ flex: 1, minWidth: 0 }}>
+              <span style=${{ display: 'block', fontWeight: 800, fontSize: '13.5px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>${x.title || 'Sem título'}</span>
+              <span style=${{ display: 'block', fontSize: '12px', opacity: .7, fontWeight: 600 }}>${k + 1}º · ${x.active ? 'No ar' : 'Oculto'}</span>
+            </span>
+            ${isChanged('banner', x.id) && html`<span class="chg" title="Alteração não publicada"></span>`}
+          </button>`)}
+        </div>
+        <p class="hint" style=${{ padding: '0 14px 14px' }}>A ordem da lista é a ordem do carrossel no site.</p>
+      </div>
+
+      <div class="panel" style=${{ padding: '20px' }}>
+        <div class="stack">
+          <div style=${{ display: 'flex', gap: '6px', flexWrap: 'wrap', alignItems: 'center' }}>
+            <${Switch} on=${b.active} set=${(v) => upd({ active: v })} label=${b.active ? 'No ar' : 'Oculto'} />
+            <span style=${{ flex: 1 }}></span>
+            <button class="icon-btn press" title="Subir" aria-label="Subir" disabled=${idx === 0} onClick=${() => move(-1)}>${I('up', 16)}</button>
+            <button class="icon-btn press" title="Descer" aria-label="Descer" disabled=${idx === list.length - 1} onClick=${() => move(1)}>${I('down', 16)}</button>
+            <button class="icon-btn press" title="Duplicar" aria-label="Duplicar" onClick=${dup}>${I('dup', 16)}</button>
+            <button class="icon-btn press btn-danger" title="Apagar" aria-label="Apagar" onClick=${del}>${I('trash', 16)}</button>
+          </div>
+          ${isChanged('banner', b.id) && s.base.banners.some((y) => y.id === b.id) && html`<button class="btn btn-sm btn-ghost press" style=${{ justifySelf: 'start' }} onClick=${revert}>${I('undo', 15)} Desfazer as alterações deste banner</button>`}
+
+          <${Field} label="Título (nome do produto)"><${Txt} ...${f('title')} big=${true} ph="Ex.: Preparatório TEME 2027" max=${70} /><//>
+          <${ImageField} label="Foto para computador (sem texto)" value=${b.image} set=${(v) => upd({ image: v })} focus=${b.focus} setFocus=${(v) => upd({ focus: v })} maxW=${2200} hint="Foto na horizontal. Clique na foto para marcar o ponto que nunca pode ser cortado (rosto, equipamento)." />
+          <div class="sec-t">${I('link', 16)} Botão</div>
+          <div class="two">
+            <${Field} label="Texto do botão"><${Txt} ...${f('cta')} ph="Ex.: Conhecer o curso" max=${30} /><//>
+            <${Field} label="Para onde o botão leva"><${LinkPicker} key=${b.id + '-l1'} ...${f('link')} /><//>
+          </div>
+          <div class="two">
+            <${Field} label="Selo (opcional)"><${Txt} ...${f('eyebrow')} ph="Ex.: Inscrições abertas" max=${32} /><//>
+            <${Field} label="Marca"><${Sel} value=${b.brand} set=${(v) => upd({ brand: v, tone: BRAND_TONE[v] || b.tone })} options=${brandOpts()} /><//>
+          </div>
+          <${Field} label="Frase de apoio (opcional)" hint="Uma ou duas linhas. No celular aparece embaixo da foto."><${Txt} ...${f('subtitle')} area=${true} rows=${2} max=${180} /><//>
+
+          <button class="btn btn-sm btn-ghost press" style=${{ justifySelf: 'start' }} onClick=${() => setMore(!more)}>${I(more ? 'up' : 'down', 15)} ${more ? 'Menos opções' : 'Mais opções: celular, segundo botão, cor, logo'}</button>
+          ${more && html`<div class="stack">
+            <${ImageField} label="Foto para celular (opcional)" value=${b.imageMobile} set=${(v) => upd({ imageMobile: v })} optional=${true} ratio="4/3.3" maxW=${1200} hint="Sem foto própria, o celular usa a do computador cortada pelo ponto de foco." />
+            <div class="two">
+              <${Field} label="Segundo botão (opcional)"><${Txt} ...${f('cta2')} ph="Ex.: Falar com a central" max=${30} /><//>
+              <${Field} label="Para onde o segundo botão leva"><${LinkPicker} key=${b.id + '-l2'} ...${f('link2')} /><//>
+            </div>
+            <div class="two">
+              <${Field} label="Cor do fundo do texto no celular"><${Sel} value=${b.tone} set=${(v) => upd({ tone: v })} options=${TONES} /><//>
+              <${Field} label=${'Escurecer a foto atrás do texto: ' + b.shade + '%'}>
+                <input type="range" min="0" max="95" value=${b.shade} onInput=${(e) => upd({ shade: +e.target.value })} style=${{ width: '100%', accentColor: '#F51627', marginTop: '12px' }} /><//>
+            </div>
+            <${ImageField} label="Logo do produto (PNG transparente, opcional: aparece no lugar do título)" value=${b.logo} set=${(v) => upd({ logo: v })} optional=${true} ratio="3/1" maxW=${900} />
+          </div>`}
+        </div>
+      </div>
+
+      <div class="pv-col sticky">
+        <${Preview} payload=${payload} hash="#/" title="Como fica no site"
+          extra=${html`<div class="seg"><button aria-pressed=${scope === 'one'} onClick=${() => setScope('one')}>Este banner</button><button aria-pressed=${scope === 'all'} onClick=${() => setScope('all')}>Carrossel completo</button></div>`} />
+      </div>
+    </div>`}
+  </div>`;
+};
+
+/* ===================================================================
+   BLOG
+   =================================================================== */
+const postState = (p) => p.status === 'rascunho' ? ['Rascunho', '#ABABAB', '#333333'] : new Date(p.date) > new Date() ? ['Agendada', '#F5EE16', '#333333'] : ['Publicada', '#92FF29', '#333333'];
+const readTime = (body) => Math.max(1, Math.round(body.reduce((n, b) => n + (b[0] === 'img' ? 0 : String(b[1] || '').split(/\s+/).filter(Boolean).length), 0) / 200));
+const Blog = ({ id }) => {
+  const s = useSt();
+  const [q, setQ] = useState('');
+  const [fil, setFil] = useState('all');
+  if (id) return html`<${PostEditor} id=${id} key=${id} />`;
+  const nova = () => {
+    const n = { id: uid('m'), slug: '', status: 'rascunho', brand: 'emergency', category: s.draft.categories[0] || '', featured: false, title: '', excerpt: '', image: '', author: s.user.name, date: nowLocal(), read: 1, course: '', ctaText: 'Conhecer', body: [['p', '']] };
+    setDraft((d) => { d.posts.unshift(n); });
+    location.hash = '#/blog/' + n.id;
+  };
+  const posts = [...s.draft.posts].sort((a, b) => String(b.date).localeCompare(String(a.date)))
+    .filter((p) => fil === 'all' || postState(p)[0] === fil)
+    .filter((p) => !q || (p.title + ' ' + p.excerpt + ' ' + p.author).toLowerCase().includes(q.toLowerCase()));
+  return html`<div class="view">
+    <div style=${{ display: 'flex', alignItems: 'flex-end', gap: '14px', flexWrap: 'wrap', marginBottom: '18px' }}>
+      <div style=${{ flex: 1, minWidth: '260px' }}>
+        <h1 style=${{ fontSize: 'clamp(26px,3vw,36px)', fontWeight: 800 }}>Blog</h1>
+        <p style=${{ color: 'var(--muted)', marginTop: '6px' }}>${s.draft.posts.length} matérias. Clique numa matéria para editar.</p>
+      </div>
+      <button class="btn btn-red press" onClick=${nova}>${I('plus')} Nova matéria</button>
+    </div>
+    <div style=${{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center', marginBottom: '16px' }}>
+      ${['all', 'Publicada', 'Agendada', 'Rascunho'].map((k) => html`<button class="chip press" aria-pressed=${fil === k} onClick=${() => setFil(k)}>${k === 'all' ? 'Todas' : k + 's'}</button>`)}
+      <span style=${{ flex: 1 }}></span>
+      <div style=${{ position: 'relative', width: 'min(320px,100%)' }}>
+        <span style=${{ position: 'absolute', left: '12px', top: '13px', color: 'var(--muted)' }}>${I('search', 17)}</span>
+        <input class="field" style=${{ paddingLeft: '38px' }} placeholder="Buscar matéria" value=${q} onInput=${(e) => setQ(e.target.value)} />
+      </div>
+    </div>
+    ${!posts.length ? html`<div class="panel" style=${{ padding: '40px', textAlign: 'center', color: 'var(--muted)' }}>Nenhuma matéria encontrada.</div>` : html`<div class="posts">
+      ${posts.map((p) => { const [lab, bg, fg] = postState(p); return html`<a class="pcard" href=${'#/blog/' + p.id}>
+        <div class="im">${p.image ? html`<img src=${src(p.image)} alt="" loading="lazy" />` : null}<span class="tag" style=${{ background: bg, color: fg }}>${lab}</span>
+          ${p.featured && html`<span class="tag" style=${{ left: 'auto', right: '10px', background: '#F51627', color: '#FFFFFF' }}>${I('star', 11)} Destaque</span>`}</div>
+        <div style=${{ padding: '14px 16px 16px', display: 'grid', gap: '6px' }}>
+          <div style=${{ display: 'flex', alignItems: 'center', gap: '7px', fontSize: '12px', fontWeight: 800, color: 'var(--muted)' }}><span class="dot" style=${{ background: brandOf(p.brand).color }}></span>${p.category || 'Sem categoria'}${isChanged('post', p.id) && html`<span class="chg" style=${{ marginLeft: 'auto' }} title="Alteração não publicada"></span>`}</div>
+          <div style=${{ fontWeight: 800, fontSize: '16.5px', lineHeight: 1.25 }}>${p.title || 'Matéria sem título'}</div>
+          <div style=${{ fontSize: '12.5px', color: 'var(--muted)', fontWeight: 600 }}>${p.author || 'Sem autor'} · ${fmtDT(p.date)}</div>
+        </div>
+      </a>`; })}
+    </div>`}
+  </div>`;
+};
+
+const BLOCKS = { p: ['text', 'Texto'], h: ['heading', 'Intertítulo'], q: ['quote', 'Citação'], img: ['image', 'Imagem'] };
+const AddBar = ({ onAdd, compact }) => html`<div class=${compact ? '' : 'addbar'} style=${compact ? { display: 'flex', gap: '6px', flexWrap: 'wrap', justifyContent: 'center', padding: '6px' } : null}>
+  ${!compact && html`<span style=${{ width: '100%', textAlign: 'center', fontSize: '12px', fontWeight: 800, color: 'var(--muted)' }}>Adicionar ao texto</span>`}
+  ${Object.entries(BLOCKS).map(([t, [ic, l]]) => html`<button class="btn btn-sm btn-ghost press" onClick=${() => onAdd(t)}>${I(ic, 15)} ${l}</button>`)}
+</div>`;
+
+const Block = ({ b, i, n, upd, del, move, insertAfter, onPasteSplit }) => {
+  const [t, x, y] = b;
+  const ta = useRef(null);
+  const [ins, setIns] = useState(false);
+  const wrap = (a, z) => { const el = ta.current; if (!el) return; const s0 = el.selectionStart, s1 = el.selectionEnd, sel = x.slice(s0, s1) || 'texto'; upd([t, x.slice(0, s0) + a + sel + z + x.slice(s1), y]); };
+  const addLink = () => { const url = prompt('Endereço do link (https://...):', 'https://'); if (url && url !== 'https://') wrap('[', `](${url.trim()})`); };
+  const grow = (el) => { if (el) { el.style.height = 'auto'; el.style.height = el.scrollHeight + 2 + 'px'; } };
+  useEffect(() => grow(ta.current), [x]);
+  const paste = (e) => {
+    if (t !== 'p') return;
+    const txt = e.clipboardData.getData('text/plain');
+    const parts = txt.split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean);
+    if (parts.length < 2) return;
+    e.preventDefault(); onPasteSplit(parts);
+  };
+  return html`<div>
+    <div class=${'blk ' + t}>
+      <div class="blk-h">${I(BLOCKS[t][0], 14)} ${BLOCKS[t][1]}<span class="sp"></span>
+        ${t === 'p' && html`<button class="icon-btn press" title="Negrito" aria-label="Negrito" onClick=${() => wrap('**', '**')}>${I('bold', 14)}</button><button class="icon-btn press" title="Link" aria-label="Inserir link" onClick=${addLink}>${I('link', 14)}</button>`}
+        <button class="icon-btn press" title="Subir" aria-label="Subir" disabled=${i === 0} onClick=${() => move(-1)}>${I('up', 14)}</button>
+        <button class="icon-btn press" title="Descer" aria-label="Descer" disabled=${i === n - 1} onClick=${() => move(1)}>${I('down', 14)}</button>
+        <button class="icon-btn press btn-danger" title="Remover" aria-label="Remover bloco" onClick=${del}>${I('trash', 14)}</button>
+      </div>
+      ${t === 'img' ? html`<div class="stack" style=${{ gap: '10px' }}>
+          <${ImageField} label="" value=${x} set=${(v) => upd([t, v, y])} maxW=${1600} ratio="16/9" />
+          <input class="field" placeholder="Legenda (opcional)" value=${y || ''} onInput=${(e) => upd([t, x, e.target.value])} />
+        </div>`
+        : html`<textarea ref=${ta} class="field" rows="1" value=${x} onPaste=${paste}
+            placeholder=${t === 'p' ? 'Escreva o parágrafo… (colar um texto com vários parágrafos separa em blocos)' : t === 'h' ? 'Intertítulo da seção' : 'Frase de destaque'}
+            onInput=${(e) => { grow(e.target); upd([t, e.target.value, y]); }}></textarea>
+          ${t === 'q' && html`<input class="field" style=${{ marginTop: '8px' }} placeholder="Quem disse (opcional)" value=${y || ''} onInput=${(e) => upd([t, x, e.target.value])} />`}`}
+    </div>
+    <div class="ins">${ins ? html`<div style=${{ width: '100%' }}><${AddBar} compact=${true} onAdd=${(tp) => { insertAfter(tp); setIns(false); }} /></div>` : html`<button onClick=${() => setIns(true)}>${I('plus', 13)} inserir aqui</button>`}</div>
+  </div>`;
+};
+
+const PostEditor = ({ id }) => {
+  const s = useSt();
+  const p = s.draft.posts.find((x) => x.id === id);
+  const [pv, setPv] = useState('post');
+  const [adv, setAdv] = useState(false);
+  if (!p) return html`<div class="view panel" style=${{ padding: '40px', textAlign: 'center' }}><p>Matéria não encontrada.</p><a class="btn btn-ghost press" href="#/blog" style=${{ marginTop: '14px' }}>${I('left')} Voltar ao blog</a></div>`;
+  const inBase = s.base.posts.find((x) => x.id === id);
+  const autoSlug = !inBase && !p.slugLocked;
+  const upd = (patch) => setDraft((d) => {
+    const x = d.posts.find((y) => y.id === id);
+    Object.assign(x, patch);
+    if ('title' in patch && autoSlug) {
+      let sl = slugify(patch.title) || '', k = 2, b0 = sl;
+      while (sl && d.posts.some((y) => y.id !== id && y.slug === sl)) sl = b0 + '-' + k++;
+      x.slug = sl;
+    }
+    if ('featured' in patch && patch.featured) d.posts.forEach((y) => { if (y.id !== id) y.featured = false; });
+    x.read = readTime(x.body);
+  });
+  const f = (k) => ({ value: p[k], set: (v) => upd({ [k]: v }) });
+  const setBody = (fn) => { const body = clone(p.body); fn(body); upd({ body }); };
+  const blank = (t) => [t, '', ''];
+  const del = () => { if (!confirm(`Apagar a matéria "${p.title || 'sem título'}"? ${inBase ? 'Ela só sai do site quando você publicar.' : ''}`)) return; setDraft((d) => { d.posts = d.posts.filter((y) => y.id !== id); }); location.hash = '#/blog'; };
+  const revert = () => setDraft((d) => { const i = d.posts.findIndex((y) => y.id === id); d.posts[i] = clone(inBase); });
+  const newCat = () => { const c = prompt('Nome da nova categoria:'); if (!c?.trim()) return; setDraft((d) => { if (!d.categories.includes(c.trim())) d.categories.push(c.trim()); d.posts.find((y) => y.id === id).category = c.trim(); }); };
+  const authors = [...new Set(s.draft.posts.map((x) => x.author).filter((a) => a && !/^\[/.test(a)))];
+  const courseOpts = [['', 'Automático (preparatório da marca)'], ['nenhum', 'Sem botão'], { group: 'Cursos', items: SITE().courses.map((c) => [c.id, c.name]) }];
+  const [lab, bg, fg] = postState(p);
+  const hash = pv === 'post' ? '#/post/' + (p.slug || '') : pv === 'blog' ? '#/blog' : '#/';
+  const payload = { posts: s.draft.posts.map((x) => (x.id === id && !x.slug ? { ...x, slug: '__rascunho' } : x)), categories: s.draft.categories };
+  const hashFix = pv === 'post' && !p.slug ? '#/post/__rascunho' : hash;
+  return html`<div class="view">
+    <div style=${{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', marginBottom: '16px' }}>
+      <a class="btn btn-sm btn-ghost press" href="#/blog">${I('left', 16)} Todas as matérias</a>
+      <span class="tag" style=${{ background: bg, color: fg }}>${lab}</span>
+      ${isChanged('post', id) && html`<span style=${{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '13px', fontWeight: 700, color: 'var(--muted)' }}><span class="chg"></span> Alterações não publicadas</span>`}
+      <span style=${{ flex: 1 }}></span>
+      ${inBase && isChanged('post', id) && html`<button class="btn btn-sm btn-ghost press" onClick=${revert}>${I('undo', 15)} Desfazer alterações</button>`}
+      <button class="btn btn-sm btn-ghost press btn-danger" onClick=${del}>${I('trash', 15)} Apagar</button>
+    </div>
+    <div class="ed ed-post">
+      <div class="stack">
+        <div class="panel" style=${{ padding: '20px' }}>
+          <div class="stack">
+            <div style=${{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>
+              <div class="seg">
+                <button aria-pressed=${p.status !== 'rascunho'} onClick=${() => upd({ status: 'publicado' })}>${I('eye', 14)} Publicar no site</button>
+                <button aria-pressed=${p.status === 'rascunho'} onClick=${() => upd({ status: 'rascunho' })}>${I('eyeoff', 14)} Rascunho</button>
+              </div>
+              <${Switch} on=${p.featured} set=${(v) => upd({ featured: v })} label="Destaque do blog" />
+            </div>
+            <${Field} label="Título da matéria"><${Txt} ...${f('title')} big=${true} ph="Ex.: Como montar o seu cronograma para o TEME" max=${120} /><//>
+            <${Field} label="Subtítulo" hint="Aparece embaixo do título e nos cards do blog."><${Txt} ...${f('excerpt')} area=${true} rows=${2} max=${220} /><//>
+            <div class="two">
+              <${Field} label="Quem escreveu"><input class="field" list="autores" value=${p.author || ''} onInput=${(e) => upd({ author: e.target.value })} placeholder="Ex.: Dr. Khalil Feitosa" /><datalist id="autores">${authors.map((a) => html`<option value=${a} />`)}</datalist><//>
+              <${Field} label="Data e horário da postagem" hint="Data futura = a matéria entra no ar sozinha nesse horário."><input class="field" type="datetime-local" value=${p.date || ''} onInput=${(e) => upd({ date: e.target.value })} /><//>
+            </div>
+            <div class="two">
+              <${Field} label="Categoria"><div style=${{ display: 'flex', gap: '6px' }}><${Sel} value=${p.category} set=${(v) => upd({ category: v })} options=${[...(s.draft.categories.includes(p.category) ? [] : [[p.category || '', p.category || 'Escolha…']]), ...s.draft.categories.map((c) => [c, c])]} /><button class="icon-btn press" style=${{ width: '44px', height: '44px' }} title="Nova categoria" aria-label="Nova categoria" onClick=${newCat}>${I('plus', 16)}</button></div><//>
+              <${Field} label="Marca"><${Sel} value=${p.brand} set=${(v) => upd({ brand: v })} options=${brandOpts()} /><//>
+            </div>
+            <${ImageField} label="Imagem de capa" value=${p.image} set=${(v) => upd({ image: v })} maxW=${1800} ratio="16/8" />
+          </div>
+        </div>
+
+        <div class="panel" style=${{ padding: '20px' }}>
+          <div class="sec-t" style=${{ marginTop: 0, marginBottom: '12px' }}>${I('blog', 16)} Texto da matéria <span style=${{ marginLeft: 'auto', fontSize: '12.5px', color: 'var(--muted)' }}>${readTime(p.body)} min de leitura</span></div>
+          <div style=${{ display: 'grid', gap: '8px' }}>
+            ${p.body.map((b, i) => html`<${Block} key=${i + '-' + b[0]} b=${b} i=${i} n=${p.body.length}
+              upd=${(nb) => setBody((B) => { B[i] = nb; })}
+              del=${() => setBody((B) => { B.splice(i, 1); })}
+              move=${(d) => setBody((B) => { const j = i + d; if (j < 0 || j >= B.length) return; [B[i], B[j]] = [B[j], B[i]]; })}
+              insertAfter=${(t) => setBody((B) => { B.splice(i + 1, 0, blank(t)); })}
+              onPasteSplit=${(parts) => setBody((B) => { const cur = B[i][1]; B.splice(i, 1, ...parts.map((x, k) => ['p', k === 0 && cur ? cur + ' ' + x : x, ''])); })} />`)}
+            <${AddBar} onAdd=${(t) => setBody((B) => { B.push(blank(t)); })} />
+          </div>
+          <p class="hint">Dica: no texto, **duas estrelas** deixam em negrito e [texto](https://link) vira link. Os botões ${I('bold', 12)} e ${I('link', 12)} fazem isso por você.</p>
+        </div>
+
+        <div class="panel" style=${{ padding: '20px' }}>
+          <div class="stack">
+            <div class="sec-t" style=${{ marginTop: 0 }}>${I('arrow', 16)} Botão no fim da matéria</div>
+            <div class="two">
+              <${Field} label="Curso do botão"><${Sel} value=${p.course || ''} set=${(v) => upd({ course: v })} options=${courseOpts} /><//>
+              ${p.course !== 'nenhum' && html`<${Field} label="Texto do botão"><${Txt} ...${f('ctaText')} ph="Conhecer" max=${24} /><//>`}
+            </div>
+            <button class="btn btn-sm btn-ghost press" style=${{ justifySelf: 'start' }} onClick=${() => setAdv(!adv)}>${I(adv ? 'up' : 'down', 15)} Endereço da matéria</button>
+            ${adv && html`<${Field} label="Endereço (slug)" hint=${inBase ? 'Cuidado: mudar o endereço de uma matéria já publicada quebra links compartilhados.' : 'Criado a partir do título. Só letras minúsculas, números e hífen.'}>
+              <div style=${{ display: 'flex', alignItems: 'center', gap: '6px' }}><span style=${{ fontSize: '13px', color: 'var(--muted)', whiteSpace: 'nowrap' }}>…/#/post/</span><input class="field" value=${p.slug} onInput=${(e) => upd({ slug: slugify(e.target.value), slugLocked: true })} /></div><//>`}
+          </div>
+        </div>
+      </div>
+      <div class="pv-col sticky">
+        <${Preview} payload=${payload} hash=${hashFix} title="Como fica no site"
+          extra=${html`<div class="seg"><button aria-pressed=${pv === 'post'} onClick=${() => setPv('post')}>Matéria</button><button aria-pressed=${pv === 'blog'} onClick=${() => setPv('blog')}>Blog</button><button aria-pressed=${pv === 'home'} onClick=${() => setPv('home')}>Início</button></div>`} />
+      </div>
+    </div>
+  </div>`;
+};
+
+/* ===================================================================
+   HISTÓRICO
+   =================================================================== */
+const Historico = () => {
+  const [list, setList] = useState(null);
+  const [err, setErr] = useState('');
+  useEffect(() => {
+    if (DEMO) { setList([]); return; }
+    Promise.all([gh(`/repos/${C.repo}/commits?path=dados&per_page=40`), gh(`/repos/${C.repo}/commits?path=painel&per_page=10`)])
+      .then(([a, b]) => setList([...a, ...b].sort((x, y) => y.commit.author.date.localeCompare(x.commit.author.date)).filter((c, i, arr) => arr.findIndex((z) => z.sha === c.sha) === i)))
+      .catch((e) => setErr(e.message));
+  }, []);
+  return html`<div class="view" style=${{ maxWidth: '900px' }}>
+    <h1 style=${{ fontSize: 'clamp(26px,3vw,36px)', fontWeight: 800 }}>Histórico de publicações</h1>
+    <p style=${{ color: 'var(--muted)', marginTop: '6px', marginBottom: '18px' }}>Tudo o que foi publicado no site, por quem e quando.</p>
+    ${err && html`<p class="err">${err}</p>`}
+    ${!list && !err ? html`<p style=${{ padding: '30px', textAlign: 'center' }}><span class="spin"></span></p>` : list && !list.length ? html`<div class="panel" style=${{ padding: '30px', textAlign: 'center', color: 'var(--muted)' }}>${DEMO ? 'No modo demonstração não há histórico.' : 'Nada publicado ainda.'}</div>` : list && html`<div class="panel" style=${{ padding: '8px' }}>
+      ${list.map((c) => { const m = /^Painel \(([^)]+)\):\s*(.*)$/s.exec(c.commit.message); return html`<div style=${{ display: 'flex', gap: '12px', padding: '12px', borderBottom: '1px solid var(--line)' }}>
+        <span class="icon-btn" style=${{ background: m ? 'rgba(245,22,39,.12)' : 'var(--chip)', color: m ? '#F51627' : 'var(--muted)' }}>${I(m ? 'cloud' : 'user', 17)}</span>
+        <div style=${{ flex: 1, minWidth: 0 }}>
+          <div style=${{ fontWeight: 700, fontSize: '14.5px', lineHeight: 1.45 }}>${m ? m[2] : c.commit.message.split('\n')[0]}</div>
+          <div style=${{ fontSize: '12.5px', color: 'var(--muted)', marginTop: '3px', fontWeight: 600 }}>${m ? m[1] : (c.commit.author.name + ' (direto no código)')} · ${ago(c.commit.author.date)}</div>
+        </div>
+        <a class="hide-sm" href=${c.html_url} target="_blank" rel="noopener" style=${{ color: 'var(--muted)', fontSize: '12.5px', fontWeight: 700, whiteSpace: 'nowrap' }}>Ver no GitHub ${I('ext', 13)}</a>
+      </div>`; })}
+    </div>`}
+  </div>`;
+};
+
+/* ===================================================================
+   ACESSOS (só administradores)
+   =================================================================== */
+const Acessos = () => {
+  const s = useSt();
+  const [busy, setBusy] = useState('');
+  const [form, setForm] = useState({ name: '', email: '', role: 'editor' });
+  const users = s.acessos?.users || [];
+  const admins = users.filter((u) => u.role === 'admin').length;
+  const run = async (key, fn) => { setBusy(key); try { await fn(); } catch (e) { toast(e.message); } setBusy(''); };
+  const showPass = (name, email, pass) => st.set({ modal: { type: 'pass', name, email, pass } });
+  const add = () => run('add', async () => {
+    const email = form.email.trim().toLowerCase(), name = form.name.trim();
+    if (!name || !/^\S+@\S+\.\S+$/.test(email)) throw new Error('Preencha o nome e um e-mail válido.');
+    if (users.some((u) => u.email === email)) throw new Error('Este e-mail já tem acesso.');
+    const pass = tempPass();
+    const u = { email, name, role: form.role, mustChange: true, createdAt: new Date().toISOString(), createdBy: s.user.name, ...(await seal(TOKEN, pass)) };
+    await saveAcessos([...users, u], `Painel (${s.user.name}): acesso criado para ${name}`);
+    setForm({ name: '', email: '', role: 'editor' });
+    showPass(name, email, pass);
+  });
+  const resetReal = (u) => run('r' + u.email, async () => {
+    if (!confirm(`Gerar uma senha nova para ${u.name}? A senha atual dela deixa de funcionar.`)) return;
+    const pass = tempPass(), sealed = await seal(TOKEN, pass);
+    await saveAcessos(users.map((x) => (x.email === u.email ? { ...x, ...sealed, mustChange: true } : x)), `Painel (${s.user.name}): senha nova para ${u.name}`);
+    showPass(u.name, u.email, pass);
+  });
+  const remove = (u) => run('d' + u.email, async () => {
+    if (!confirm(`Tirar o acesso de ${u.name} (${u.email})?`)) return;
+    await saveAcessos(users.filter((x) => x.email !== u.email), `Painel (${s.user.name}): acesso removido de ${u.name}`);
+    toast(`${u.name} não tem mais acesso ao painel.`);
+  });
+  const role = (u, r) => run('p' + u.email, async () => {
+    await saveAcessos(users.map((x) => (x.email === u.email ? { ...x, role: r } : x)), `Painel (${s.user.name}): ${u.name} agora é ${r === 'admin' ? 'administrador' : 'editor'}`);
+  });
+  return html`<div class="view" style=${{ maxWidth: '980px' }}>
+    <h1 style=${{ fontSize: 'clamp(26px,3vw,36px)', fontWeight: 800 }}>Acessos da equipe</h1>
+    <p style=${{ color: 'var(--muted)', marginTop: '6px', marginBottom: '18px', lineHeight: 1.5 }}>Só quem está nesta lista entra no painel. <b>Editores</b> criam e publicam banners e matérias. <b>Administradores</b> também cuidam desta lista.</p>
+    <div class="panel" style=${{ padding: '20px', marginBottom: '18px' }}>
+      <div class="sec-t" style=${{ marginTop: 0, marginBottom: '12px' }}>${I('plus', 16)} Dar acesso a alguém</div>
+      <div style=${{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: '10px', alignItems: 'end' }}>
+        <${Field} label="Nome"><${Txt} value=${form.name} set=${(v) => setForm({ ...form, name: v })} ph="Ex.: Karla" /><//>
+        <${Field} label="E-mail"><input class="field" type="email" value=${form.email} onInput=${(e) => setForm({ ...form, email: e.target.value })} placeholder="nome@empresa.com.br" /><//>
+        <${Field} label="Permissão"><${Sel} value=${form.role} set=${(v) => setForm({ ...form, role: v })} options=${[['editor', 'Editor'], ['admin', 'Administrador']]} /><//>
+        <button class="btn btn-red press" disabled=${busy === 'add'} onClick=${add}>${busy === 'add' ? html`<span class="spin"></span>` : I('plus')} Criar acesso</button>
+      </div>
+      <p class="hint">O painel gera uma senha provisória para você enviar à pessoa por mensagem privada. No primeiro acesso ela cria a própria senha.</p>
+    </div>
+    <div class="panel" style=${{ padding: '8px 12px', overflowX: 'auto' }}>
+      <table class="users">
+        <thead><tr><th>Pessoa</th><th>Permissão</th><th class="hide-sm">Situação</th><th></th></tr></thead>
+        <tbody>${users.map((u) => { const me = u.email === s.user.email; return html`<tr>
+          <td><b>${u.name}</b>${me && html` <span class="tag" style=${{ background: 'var(--chip)', color: 'var(--muted)' }}>você</span>`}<div style=${{ fontSize: '12.5px', color: 'var(--muted)' }}>${u.email}</div></td>
+          <td>${me ? (u.role === 'admin' ? 'Administrador' : 'Editor') : html`<select class="field" style=${{ minHeight: '36px', width: 'auto' }} value=${u.role} disabled=${!!busy || (u.role === 'admin' && admins < 2)} onChange=${(e) => role(u, e.target.value)}><option value="editor">Editor</option><option value="admin">Administrador</option></select>`}</td>
+          <td class="hide-sm" style=${{ fontSize: '13px', color: 'var(--muted)' }}>${u.mustChange ? 'Aguardando o primeiro acesso' : 'Ativo'}${u.createdBy ? html`<div style=${{ fontSize: '12px' }}>criado por ${u.createdBy}</div>` : null}</td>
+          <td style=${{ textAlign: 'right', whiteSpace: 'nowrap' }}>${!me && html`
+            <button class="btn btn-sm btn-ghost press" disabled=${!!busy} onClick=${() => resetReal(u)}>${busy === 'r' + u.email ? html`<span class="spin"></span>` : I('key', 15)} Senha nova</button>
+            <button class="btn btn-sm btn-ghost press btn-danger" style=${{ marginLeft: '6px' }} disabled=${!!busy || (u.role === 'admin' && admins < 2)} onClick=${() => remove(u)}>${I('trash', 15)}<span class="hide-sm">Tirar acesso</span></button>`}</td>
+        </tr>`; })}</tbody>
+      </table>
+    </div>
+    <div class="panel" style=${{ padding: '18px 20px', marginTop: '18px', fontSize: '13.5px', lineHeight: 1.55, color: 'var(--muted)' }}>
+      <b style=${{ color: 'var(--ink)' }}>Como a segurança funciona.</b> O painel grava no site usando uma chave do GitHub. Essa chave fica guardada criptografada com a senha de cada pessoa: sem a senha, ninguém consegue publicar. Se alguém que saiu da equipe puder ter guardado a chave, use <b>Trocar a chave do GitHub</b> no menu do seu nome: a chave antiga é desligada no GitHub e todo mundo recebe senha nova.
+    </div>
+  </div>`;
+};
+
+/* ===================================================================
+   Telas de entrada
+   =================================================================== */
+const AuthWrap = ({ children, wide }) => html`<div class="auth"><div class=${'auth-card glass view' + (wide ? ' wide' : '')}>
+  <div style=${{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '22px' }}>
+    <img src="logo-dark.png" class="lg-d" alt="Grupo Talks" style=${{ height: '34px' }} /><img src="logo-light.png" class="lg-l" alt="Grupo Talks" style=${{ height: '34px' }} />
+    <span class="tag" style=${{ background: '#F5EE16', color: '#333333', marginLeft: 'auto' }}>${I('lock', 12)} Área da equipe</span>
+  </div>
+  ${children}
+</div></div>`;
+
+const Login = () => {
+  const [email, setEmail] = useState(lsGet('painel-ultimo-email', ''));
+  const [pass, setPass] = useState('');
+  const [keep, setKeep] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+  const go = async (e) => {
+    e.preventDefault(); setErr(''); setBusy(true);
+    try {
+      const acc = await loadAcessos();
+      const u = acc?.users.find((x) => x.email === email.trim().toLowerCase());
+      let token;
+      try { if (!u) throw 0; token = await unseal(u, pass); } catch (x) { throw new Error('E-mail ou senha incorretos.'); }
+      await checkToken(token);
+      lsSet('painel-ultimo-email', u.email);
+      saveSession({ token, email: u.email }, keep);
+      st.set({ acessos: acc, user: pub(u) });
+      await loadData();
+      st.set({ phase: u.mustChange ? 'trocar-senha' : 'app', tempPass: u.mustChange ? pass : null });
+    } catch (x) { setErr(x.message); TOKEN = null; }
+    setBusy(false);
+  };
+  return html`<${AuthWrap}>
+    <h1 style=${{ fontSize: '28px', fontWeight: 800 }}>Painel de criação</h1>
+    <p style=${{ color: 'var(--muted)', marginTop: '8px', lineHeight: 1.5 }}>Banners e blog do site do Grupo Talks. Acesso só para a equipe cadastrada.</p>
+    <form onSubmit=${go} class="stack" style=${{ marginTop: '22px' }}>
+      <${Field} label="E-mail"><input class="field" type="email" autocomplete="username" required value=${email} onInput=${(e) => setEmail(e.target.value)} /><//>
+      <${Field} label="Senha"><input class="field" type="password" autocomplete="current-password" required value=${pass} onInput=${(e) => setPass(e.target.value)} /><//>
+      <${Switch} on=${keep} set=${setKeep} label="Manter conectado neste computador" />
+      ${err && html`<p class="err">${err}</p>`}
+      <button class="btn btn-red press" disabled=${busy}>${busy ? html`<span class="spin"></span> Entrando…` : html`Entrar ${I('arrow')}`}</button>
+    </form>
+    <p class="hint" style=${{ marginTop: '16px' }}>Esqueceu a senha? Peça a um administrador do painel para gerar uma senha nova.</p>
+  <//>`;
+};
+
+const ChangePass = ({ forced }) => {
+  const s = useSt();
+  const [a, setA] = useState(''), [b, setB] = useState('');
+  const [busy, setBusy] = useState(false), [err, setErr] = useState('');
+  const go = async (e) => {
+    e.preventDefault(); setErr('');
+    if (a.length < 8) return setErr('A senha precisa ter pelo menos 8 caracteres.');
+    if (a !== b) return setErr('As duas senhas não são iguais.');
+    if (a === s.tempPass) return setErr('Escolha uma senha diferente da provisória.');
+    setBusy(true);
+    try {
+      const acc = await loadAcessos();
+      const sealed = await seal(TOKEN, a);
+      await saveAcessos(acc.users.map((u) => (u.email === s.user.email ? { ...u, ...sealed, mustChange: false } : u)), `Painel (${s.user.name}): senha alterada`);
+      st.set({ user: { ...s.user, mustChange: false }, tempPass: null, phase: 'app', modal: null });
+      toast('Senha salva.');
+    } catch (x) { setErr(x.message); }
+    setBusy(false);
+  };
+  const body = html`<form onSubmit=${go} class="stack">
+    <${Field} label="Nova senha" hint="Pelo menos 8 caracteres. Não use a mesma senha de outros serviços."><input class="field" type="password" autocomplete="new-password" value=${a} onInput=${(e) => setA(e.target.value)} /><//>
+    <${Field} label="Repita a nova senha"><input class="field" type="password" autocomplete="new-password" value=${b} onInput=${(e) => setB(e.target.value)} /><//>
+    ${err && html`<p class="err">${err}</p>`}
+    <button class="btn btn-red press" disabled=${busy}>${busy ? html`<span class="spin"></span>` : I('check')} Salvar senha</button>
+  </form>`;
+  if (forced) return html`<${AuthWrap}><h1 style=${{ fontSize: '26px', fontWeight: 800 }}>Olá, ${s.user.name}!</h1><p style=${{ color: 'var(--muted)', margin: '8px 0 20px', lineHeight: 1.5 }}>Antes de começar, crie a sua senha. A senha provisória deixa de funcionar.</p>${body}<//>`;
+  return html`<div class="modal"><div style=${{ display: 'flex', alignItems: 'center', marginBottom: '14px' }}><h2 style=${{ fontSize: '22px', fontWeight: 800, flex: 1 }}>Trocar minha senha</h2><button class="icon-btn" aria-label="Fechar" onClick=${() => st.set({ modal: null })}>${I('x')}</button></div>${body}</div>`;
+};
+
+const TOKEN_HELP = html`<ol class="steps">
+  <li>Entre no GitHub com a conta dona do site (<b>${C.repo.split('/')[0]}</b>) e abra <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" style=${{ color: '#F51627', fontWeight: 800 }}>Fine-grained token ${I('ext', 12)}</a>.</li>
+  <li><b>Token name:</b> Painel de Criação. <b>Expiration:</b> a mais longa que aparecer.</li>
+  <li><b>Repository access:</b> Only select repositories → <b>${C.repo.split('/')[1]}</b>.</li>
+  <li><b>Permissions → Repository → Contents:</b> Read and write. Clique em <b>Generate token</b> e copie.</li>
+</ol>`;
+
+const Setup = () => {
+  const [v, setV] = useState({ name: '', email: '', pass: '', pass2: '', token: '' });
+  const [busy, setBusy] = useState(false), [err, setErr] = useState('');
+  const set = (k) => (e) => setV({ ...v, [k]: e.target.value });
+  const go = async (e) => {
+    e.preventDefault(); setErr('');
+    const email = v.email.trim().toLowerCase();
+    if (!v.name.trim() || !/^\S+@\S+\.\S+$/.test(email)) return setErr('Preencha seu nome e um e-mail válido.');
+    if (v.pass.length < 8) return setErr('A senha precisa ter pelo menos 8 caracteres.');
+    if (v.pass !== v.pass2) return setErr('As duas senhas não são iguais.');
+    setBusy(true);
+    try {
+      const token = v.token.trim();
+      await checkToken(token);
+      if (await loadAcessos()) throw new Error('O painel já foi configurado. Recarregue a página para entrar.');
+      const u = { email, name: v.name.trim(), role: 'admin', mustChange: false, createdAt: new Date().toISOString(), createdBy: 'configuração inicial', ...(await seal(token, v.pass)) };
+      st.set({ user: pub(u) });
+      await saveAcessos([u], `Painel (${u.name}): configuração inicial do Painel de Criação`);
+      saveSession({ token, email }, false);
+      lsSet('painel-ultimo-email', email);
+      await loadData();
+      st.set({ phase: 'app' });
+      toast('Painel configurado. Agora dê acesso para a equipe em Acessos.');
+    } catch (x) { setErr(x.message); TOKEN = null; }
+    setBusy(false);
+  };
+  return html`<${AuthWrap} wide=${true}>
+    <h1 style=${{ fontSize: '26px', fontWeight: 800 }}>Configuração inicial</h1>
+    <p style=${{ color: 'var(--muted)', margin: '8px 0 18px', lineHeight: 1.5 }}>Feita uma vez só, por quem administra o site. Você vira o primeiro administrador do painel e depois cadastra o resto da equipe.</p>
+    <div class="panel" style=${{ padding: '16px 18px', marginBottom: '18px' }}><b style=${{ display: 'block', marginBottom: '8px' }}>Chave do GitHub</b>${TOKEN_HELP}</div>
+    <form onSubmit=${go} class="stack">
+      <div class="two"><${Field} label="Seu nome"><input class="field" value=${v.name} onInput=${set('name')} /><//><${Field} label="Seu e-mail"><input class="field" type="email" autocomplete="username" value=${v.email} onInput=${set('email')} /><//></div>
+      <div class="two"><${Field} label="Crie uma senha"><input class="field" type="password" autocomplete="new-password" value=${v.pass} onInput=${set('pass')} /><//><${Field} label="Repita a senha"><input class="field" type="password" autocomplete="new-password" value=${v.pass2} onInput=${set('pass2')} /><//></div>
+      <${Field} label="Chave do GitHub (token)" hint="Fica guardada criptografada com a sua senha. Ninguém vê a chave."><input class="field mono" type="password" autocomplete="off" value=${v.token} onInput=${set('token')} placeholder="github_pat_..." /><//>
+      ${err && html`<p class="err">${err}</p>`}
+      <button class="btn btn-red press" disabled=${busy}>${busy ? html`<span class="spin"></span> Configurando…` : html`${I('check')} Concluir configuração`}</button>
+    </form>
+  <//>`;
+};
+
+/* Trocar a chave do GitHub: a antiga é revogada, todos recebem senha nova */
+const RotateKey = () => {
+  const s = useSt();
+  const [token, setToken] = useState(''), [busy, setBusy] = useState(false), [err, setErr] = useState(''), [done, setDone] = useState(null);
+  const go = async () => {
+    setErr(''); setBusy(true);
+    try {
+      const t = token.trim();
+      await checkToken(t);
+      const acc = await loadAcessos(), out = [];
+      const users = [];
+      for (const u of acc.users) {
+        const pass = tempPass();
+        users.push({ ...u, ...(await seal(t, pass)), mustChange: true });
+        out.push({ name: u.name, email: u.email, pass });
+      }
+      await saveAcessos(users, `Painel (${s.user.name}): chave do GitHub trocada; senhas provisórias novas para a equipe`);
+      TOKEN = t;
+      const me = out.find((x) => x.email === s.user.email);
+      saveSession({ token: t, email: s.user.email }, !!localStorage.getItem(SKEY));
+      st.set({ tempPass: me.pass, user: { ...s.user, mustChange: true } });
+      setDone(out);
+    } catch (x) { setErr(x.message); }
+    setBusy(false);
+  };
+  return html`<div class="modal">
+    <div style=${{ display: 'flex', alignItems: 'center', marginBottom: '12px' }}><h2 style=${{ fontSize: '22px', fontWeight: 800, flex: 1 }}>Trocar a chave do GitHub</h2>${!done && html`<button class="icon-btn" aria-label="Fechar" onClick=${() => st.set({ modal: null })}>${I('x')}</button>`}</div>
+    ${done ? html`<p class="ok">Chave trocada. Agora apague a chave antiga no GitHub (Settings → Developer settings → Personal access tokens) e envie a senha provisória de cada pessoa por mensagem privada:</p>
+      <ul class="chlist">${done.map((x) => html`<li><span style=${{ flex: 1 }}><b>${x.name}</b><br/><span style=${{ fontSize: '12.5px', color: 'var(--muted)' }}>${x.email}</span></span><span class="mono">${x.pass}</span></li>`)}</ul>
+      <button class="btn btn-red press" onClick=${() => st.set({ modal: null, phase: 'trocar-senha' })}>Entendi, criar minha senha nova</button>`
+    : html`<p style=${{ color: 'var(--muted)', lineHeight: 1.5, marginBottom: '14px' }}>Use quando alguém sair da equipe ou se a chave puder ter vazado. Gere uma chave nova seguindo os passos abaixo; o painel passa a usá-la e todo mundo (inclusive você) recebe uma senha provisória nova.</p>
+      <div class="panel" style=${{ padding: '14px 16px', marginBottom: '14px' }}>${TOKEN_HELP}</div>
+      <${Field} label="Nova chave do GitHub"><input class="field mono" type="password" autocomplete="off" value=${token} onInput=${(e) => setToken(e.target.value)} placeholder="github_pat_..." /><//>
+      ${err && html`<p class="err" style=${{ marginTop: '12px' }}>${err}</p>`}
+      <button class="btn btn-red press" style=${{ marginTop: '14px' }} disabled=${busy || !token.trim()} onClick=${go}>${busy ? html`<span class="spin"></span>` : I('key')} Trocar a chave</button>`}
+  </div>`;
+};
+
+const PassModal = ({ name, email, pass }) => {
+  const [ok, setOk] = useState(false);
+  const msg = `Olá, ${name}! Seu acesso ao Painel de Criação do site Grupo Talks:\n${location.origin + location.pathname}\nE-mail: ${email}\nSenha provisória: ${pass}\nNo primeiro acesso você cria a sua senha.`;
+  return html`<div class="modal">
+    <h2 style=${{ fontSize: '22px', fontWeight: 800 }}>Acesso pronto</h2>
+    <p style=${{ color: 'var(--muted)', margin: '8px 0 16px', lineHeight: 1.5 }}>Envie para <b>${name}</b> por mensagem privada. Esta senha não aparece de novo.</p>
+    <div class="panel" style=${{ padding: '16px', whiteSpace: 'pre-line', fontSize: '14px', lineHeight: 1.6 }}>${msg}</div>
+    <div style=${{ display: 'flex', gap: '8px', marginTop: '16px', flexWrap: 'wrap' }}>
+      <button class="btn btn-red press" onClick=${() => { navigator.clipboard?.writeText(msg); setOk(true); }}>${I(ok ? 'check' : 'copy')} ${ok ? 'Copiado!' : 'Copiar mensagem'}</button>
+      <button class="btn btn-ghost press" onClick=${() => st.set({ modal: null })}>Fechar</button>
+    </div>
+  </div>`;
+};
+
+/* ===================================================================
+   Publicar
+   =================================================================== */
+const PublishModal = () => {
+  const s = useSt();
+  const ch = changes(s.base, s.draft);
+  const probs = problems(s.draft);
+  const [busy, setBusy] = useState(false), [err, setErr] = useState(''), [done, setDone] = useState(null);
+  const go = async () => {
+    setBusy(true); setErr('');
+    try { setDone(await publish()); } catch (e) { setErr(e.message); }
+    setBusy(false);
+  };
+  const discard = () => { if (!confirm('Descartar todas as alterações não publicadas? Não dá para desfazer.')) return; st.set({ draft: clone(s.base), modal: null }); persist(); toast('Alterações descartadas.'); };
+  const icon = { novo: ['plus', '#1E8E3E'], editado: ['edit', '#B26A00'], apagado: ['trash', '#F51627'], ordem: ['up', '#0074F2'] };
+  return html`<div class="modal">
+    <div style=${{ display: 'flex', alignItems: 'center', marginBottom: '6px' }}><h2 style=${{ fontSize: '24px', fontWeight: 800, flex: 1 }}>${done ? 'Publicado!' : 'Publicar no site'}</h2><button class="icon-btn" aria-label="Fechar" onClick=${() => st.set({ modal: null })}>${I('x')}</button></div>
+    ${done ? html`<p class="ok" style=${{ marginTop: '10px' }}>${I('check', 16)} ${DEMO ? 'Modo demonstração: nada foi gravado de verdade.' : 'As alterações foram gravadas no site oficial. Ele atualiza sozinho em 1 a 2 minutos.'}${done.merged ? ' Alguém publicou enquanto você editava; as duas versões foram juntadas.' : ''}</p>
+      <div style=${{ display: 'flex', gap: '8px', marginTop: '16px', flexWrap: 'wrap' }}>
+        <a class="btn btn-red press" href=${C.site} target="_blank" rel="noopener">${I('ext', 16)} Abrir o site</a>
+        <button class="btn btn-ghost press" onClick=${() => st.set({ modal: null })}>Continuar editando</button>
+      </div>`
+    : html`${!ch.length ? html`<p style=${{ color: 'var(--muted)', margin: '10px 0' }}>Nenhuma alteração para publicar. O site está igual ao painel.</p>` : html`
+      <p style=${{ color: 'var(--muted)' }}>Isto vai para o site oficial:</p>
+      <ul class="chlist">${ch.map((c) => html`<li><span style=${{ color: icon[c.t][1] }}>${I(icon[c.t][0], 16)}</span><span style=${{ flex: 1 }}>${c.kind === 'cat' || c.t === 'ordem' ? c.label : html`${K_LABEL[c.kind]} <b>${c.label}</b>`}</span><span class="tag" style=${{ background: 'var(--chip)', color: 'var(--muted)' }}>${c.kind === 'post' ? T_LABEL[c.t].replace(/o$/, 'a') : T_LABEL[c.t]}</span></li>`)}</ul>`}
+      ${probs.length > 0 && html`<div class="err" style=${{ marginBottom: '12px' }}><b>Antes de publicar, corrija:</b><ul style=${{ margin: '6px 0 0', paddingLeft: '18px' }}>${probs.map((p) => html`<li>${p}</li>`)}</ul></div>`}
+      ${err && html`<p class="err" style=${{ marginBottom: '12px' }}>${err}</p>`}
+      <div style=${{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+        <button class="btn btn-red press" disabled=${busy || !ch.length || probs.length > 0} onClick=${go}>${busy ? html`<span class="spin"></span> Publicando…` : html`${I('cloud')} Publicar agora`}</button>
+        ${ch.length > 0 && html`<button class="btn btn-ghost press btn-danger" disabled=${busy} onClick=${discard}>${I('undo', 16)} Descartar alterações</button>`}
+      </div>`}
+  </div>`;
+};
+
+/* ===================================================================
+   Estrutura do app
+   =================================================================== */
+const parse = () => { const [p = '', a = ''] = (location.hash || '#/').slice(2).split('/'); return { page: p || 'banners', arg: decodeURIComponent(a) }; };
+const useRoute = () => { const [r, s] = useState(parse()); useEffect(() => { const f = () => { s(parse()); scrollTo(0, 0); }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []); return r; };
+
+const Shell = ({ dark, setDark }) => {
+  const s = useSt();
+  const route = useRoute();
+  const [menu, setMenu] = useState(false);
+  const n = changes(s.base, s.draft).length;
+  const admin = s.user.role === 'admin';
+  const tabs = [['banners', 'banner', 'Banners'], ['blog', 'blog', 'Blog'], ['historico', 'clock', 'Histórico'], ...(admin && !DEMO ? [['acessos', 'users', 'Acessos']] : [])];
+  const V = { banners: Banners, blog: Blog, historico: Historico, acessos: admin ? Acessos : Banners }[route.page] || Banners;
+  useEffect(() => { document.title = (tabs.find((t) => t[0] === route.page)?.[2] || 'Banners') + ' · Painel de Criação'; }, [route.page]);
+  return html`<div>
+    ${DEMO && html`<div class="demo">${I('alert', 15)} Modo demonstração: dá para testar tudo, mas nada é gravado no site.</div>`}
+    <header class="top">
+      <a class="brand" href="#/banners"><img src=${dark ? 'logo-dark.png' : 'logo-light.png'} alt="Grupo Talks" style=${{ height: '30px' }} /><span><b>Painel de criação</b><small>Site Grupo Talks</small></span></a>
+      <nav class="tabs">${tabs.map(([k, ic, l]) => html`<a href=${'#/' + k} aria-current=${route.page === k ? 'page' : null}>${I(ic, 16)} ${l}</a>`)}</nav>
+      <div class="right">
+        <a class="btn btn-sm btn-ghost press hide-sm" href=${C.site} target="_blank" rel="noopener">${I('ext', 15)} Ver site</a>
+        <button class="btn btn-sm press ${n ? 'btn-red' : 'btn-ghost'}" onClick=${() => st.set({ modal: { type: 'publish' } })}>${I('cloud', 16)} Publicar ${n > 0 && html`<span class="badge">${n}</span>`}</button>
+        <button class="icon-btn press" aria-label=${dark ? 'Tema claro' : 'Tema escuro'} onClick=${() => setDark(!dark)}>${I(dark ? 'sun' : 'moon', 17)}</button>
+        <div style=${{ position: 'relative' }}>
+          <button class="icon-btn press" aria-label="Minha conta" onClick=${() => setMenu(!menu)} style=${{ background: '#F51627', color: '#FFFFFF', boxShadow: 'none', fontWeight: 800, fontSize: '14px' }}>${(s.user.name || '?').trim()[0].toUpperCase()}</button>
+          ${menu && html`<div class="menu" onClick=${() => setMenu(false)}>
+            <div style=${{ padding: '8px 12px 10px', borderBottom: '1px solid var(--line)', marginBottom: '6px' }}><b>${s.user.name}</b><div style=${{ fontSize: '12.5px', color: 'var(--muted)' }}>${s.user.email} · ${s.user.role === 'admin' ? 'Administrador' : 'Editor'}</div></div>
+            ${!DEMO && html`<button onClick=${() => st.set({ modal: { type: 'senha' } })}>${I('lock', 16)} Trocar minha senha</button>`}
+            ${!DEMO && admin && html`<button onClick=${() => st.set({ modal: { type: 'rotate' } })}>${I('key', 16)} Trocar a chave do GitHub</button>`}
+            <button onClick=${logout}>${I('out', 16)} Sair</button>
+          </div>`}
+        </div>
+      </div>
+    </header>
+    <main class="page"><${V} id=${route.arg} key=${route.page} /></main>
+  </div>`;
+};
+
+const App = () => {
+  const s = useSt();
+  const [dark, setDark] = useState(() => { const v = localStorage.getItem('painel-dark'); return v ? v === '1' : true; });
+  useEffect(() => { document.body.classList.toggle('light', !dark); localStorage.setItem('painel-dark', dark ? '1' : '0'); }, [dark]);
+  useEffect(() => { const f = (e) => { if (e.key === 'Escape' && st.modal && st.modal.type !== 'rotate') st.set({ modal: null }); }; addEventListener('keydown', f); return () => removeEventListener('keydown', f); }, []);
+  const m = s.modal;
+  const body = s.phase === 'loading' ? html`<div class="auth"><span class="spin" style=${{ width: '30px', height: '30px', color: '#F51627' }}></span></div>`
+    : s.phase === 'erro' ? html`<${AuthWrap}><h1 style=${{ fontSize: '24px', fontWeight: 800 }}>Não consegui abrir o painel</h1><p class="err" style=${{ marginTop: '14px' }}>${s.error}</p><button class="btn btn-ghost press" style=${{ marginTop: '14px' }} onClick=${() => location.reload()}>Tentar de novo</button><//>`
+    : s.phase === 'setup' ? html`<${Setup} />`
+    : s.phase === 'login' ? html`<${Login} />`
+    : s.phase === 'trocar-senha' ? html`<${ChangePass} forced=${true} />`
+    : html`<${Shell} dark=${dark} setDark=${setDark} />`;
+  return html`<div class=${'theme ' + (dark ? 'theme-dark' : 'theme-light')}>
+    ${body}
+    ${m && html`<div class="modal-bg" onClick=${(e) => { if (e.target === e.currentTarget && m.type !== 'rotate') st.set({ modal: null }); }}>
+      ${m.type === 'lib' ? html`<${LibModal} onPick=${m.onPick} />` : m.type === 'publish' ? html`<${PublishModal} />` : m.type === 'pass' ? html`<${PassModal} ...${m} />` : m.type === 'senha' ? html`<${ChangePass} />` : m.type === 'rotate' ? html`<${RotateKey} />` : null}
+    </div>`}
+    ${s.toast && html`<div class="toast" role="status">${s.toast}</div>`}
+  </div>`;
+};
+
+async function boot() {
+  try {
+    await loadScript(C.site + 'conteudo.js?v=' + Date.now()).catch(() => {});
+    if (DEMO) { st.set({ user: { name: 'Demonstração', email: 'demo', role: 'admin' } }); await loadData(); return st.set({ phase: 'app' }); }
+    const sess = readSession();
+    if (sess?.token) {
+      TOKEN = sess.token;
+      try {
+        const acc = await loadAcessos();
+        const u = acc?.users.find((x) => x.email === sess.email);
+        if (u) { st.set({ acessos: acc, user: pub(u) }); await loadData(); return st.set({ phase: u.mustChange ? 'trocar-senha' : 'app' }); }
+      } catch (e) {}
+      clearSession(); TOKEN = null;
+    }
+    const acc = await loadAcessos();
+    st.set({ acessos: acc, phase: acc ? 'login' : 'setup' });
+  } catch (e) { st.set({ phase: 'erro', error: e.message }); }
+}
+render(html`<${App} />`, document.getElementById('app'));
+boot();
+</script>
+</body>
+</html>

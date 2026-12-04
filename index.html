@@ -86,6 +86,7 @@ select.field{padding-right:30px}
 .demo{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 16px;background:#F5EE16;color:#333333;font-weight:800;font-size:13px;text-align:center}
 
 .ed{display:grid;grid-template-columns:260px minmax(360px,480px) minmax(0,1fr);gap:18px;align-items:start}
+.ed>*,.stack>*{min-width:0}
 .ed-post{grid-template-columns:minmax(380px,560px) minmax(0,1fr)}
 .sticky{position:sticky;top:84px}
 @media (max-width:1250px){.ed{grid-template-columns:240px minmax(0,1fr)}.ed>.pv-col{grid-column:1/-1}.ed-post{grid-template-columns:1fr}.sticky{position:static}}
@@ -580,7 +581,7 @@ const LibModal = ({ onPick }) => {
 const Preview = ({ payload, hash, title, extra }) => {
   const [dev, setDev] = useState(lsGet('painel-dev', 'desk'));
   const box = useRef(null), fr = useRef(null);
-  const [w, setW] = useState(700);
+  const [w, setW] = useState(320);
   const first = useMemo(() => C.site + 'index.html?preview=1' + (hash || '#/'), []);
   useEffect(() => { const ro = new ResizeObserver(([e]) => setW(e.contentRect.width)); ro.observe(box.current); return () => ro.disconnect(); }, []);
   const send = () => fr.current?.contentWindow?.postMessage({ type: 'gt-preview', ...resolveDeep(payload), hash }, '*');
@@ -600,7 +601,7 @@ const Preview = ({ payload, hash, title, extra }) => {
         <button aria-pressed=${dev === 'phone'} onClick=${() => chDev('phone')}>${I('phone', 15)} Celular</button>
       </div>
     </div>
-    <div ref=${box}>
+    <div ref=${box} style=${{ width: '100%', overflow: 'hidden' }}>
       <div class=${'pv-box' + (dev === 'phone' ? ' phone' : '')} style=${{ width: W * sc + 'px', height: H * sc + 'px', marginTop: dev === 'phone' ? '10px' : 0, marginBottom: dev === 'phone' ? '10px' : 0 }}>
         <iframe ref=${fr} src=${first} title="Pré-visualização do site" style=${{ width: W + 'px', height: H + 'px', transform: `scale(${sc})` }}></iframe>
       </div>
